@@ -90,13 +90,44 @@ Alternatively, use **Pages Git integration** instead of Workers Builds + `wrangl
 
 In Cloudflare Pages → **downloadthreads** → Custom domains, attach `downloadthreads.com`.
 
+**Canonical host:** apex `downloadthreads.com`. `functions/_middleware.ts` issues **301** from `www.downloadthreads.com` → apex (path + query preserved). Optional zone Redirect Rule is redundant if middleware is deployed.
+
+**Preview noindex:** same middleware sets `X-Robots-Tag: noindex, nofollow` for `*.pages.dev` and localhost. Prefer not linking preview URLs publicly.
+
 In the Cloudflare zone for that domain:
 
-1. **Security → Bots**: enable Bot Fight Mode (or Super Bot Fight on paid plans)
+1. **Security → Bots**: you may enable Bot Fight Mode for abuse, but **verify Googlebot and Bingbot still receive HTTP 200** (see Phase 0 bot gate below). If crawlers get challenge/`403` pages, disable Bot Fight for verified search bots or add WAF skip rules for Google/Bing ASNs / documented bot scores.
 2. **Security → WAF → Rate limiting rules** (example):
    - If URI Path equals `/api/threads/post/media` → 20 requests / 1 minute / IP → Block
    - If URI Path equals `/api/threads/cdn` → 40 requests / 1 minute / IP → Block
 3. **SSL/TLS**: Full (strict)
+
+## 5b. GA4 (Phase 0 measurement)
+
+1. Create a GA4 property + Web data stream for `https://downloadthreads.com`
+2. Copy the Measurement ID (`G-XXXXXXXX`)
+3. Set `window.__GA_MEASUREMENT_ID = 'G-XXXXXXXX';` in every public HTML page that loads analytics (`index.html`, `how-to.html`, `faq.html`, `terms.html`, `privacy.html`, `disclaimer.html`). Leave `''` for local/dev so gtag does not load.
+4. In GA4 Admin: keep Google signals / ads personalization **off** (matches [privacy.html](./privacy.html))
+5. Link the GA4 property to Google Search Console when both are verified
+6. Confirm events in DebugView / Realtime: `page_view`, `resolve_success`, `resolve_error`, `download_click`
+
+Events are emitted from [app.js](./app.js) via [js/analytics.js](./js/analytics.js).
+
+## 5c. Search Console, Bing, sitemap, bot gate
+
+Official docs: [Google Search Console](https://search.google.com/search-console) · [Bing Webmaster](https://www.bing.com/webmasters) · [sitemaps](https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview)
+
+1. Verify `https://downloadthreads.com` in Google Search Console and Bing Webmaster
+2. Submit `https://downloadthreads.com/sitemap.xml` in both
+3. URL Inspection for `/`, `/how-to.html`, `/faq.html`; request indexing once each if eligible
+4. **Bot gate** (run from your network after deploy):
+
+```bash
+curl -sI -A "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)" https://downloadthreads.com/
+curl -sI -A "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)" https://downloadthreads.com/robots.txt
+```
+
+Expect `HTTP/2 200` (or `HTTP/1.1 200`). If `403` / challenge HTML, fix WAF/Bot Fight before other SEO work. See [docs/PHASE0.md](./docs/PHASE0.md).
 
 ## 6. Smoke test
 

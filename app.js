@@ -3,6 +3,7 @@ import {
   resolvePostViaApi,
   saveBlob,
 } from './lib/threads-downloader.esm.js';
+import { initAnalytics, trackEvent } from './js/analytics.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -157,6 +158,12 @@ function renderResults(data) {
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
       a.textContent = 'Open raw link';
+      a.addEventListener('click', () => {
+        trackEvent('download_click', {
+          method: 'open_raw',
+          content_type: v.content_type || 'unknown',
+        });
+      });
       linkRow.appendChild(a);
       btns.appendChild(linkRow);
     }
@@ -173,6 +180,10 @@ function renderResults(data) {
 async function startDownload(variant) {
   if (!session?.proxy_auth || busy) return;
   busy = true;
+  trackEvent('download_click', {
+    method: 'proxy',
+    content_type: variant.content_type || 'unknown',
+  });
   const modal = $('dlModal');
   modal.classList.add('open');
   modal.setAttribute('aria-hidden', 'false');
@@ -207,10 +218,12 @@ async function loadMedia() {
   const url = $('postUrl').value.trim();
   if (!url) {
     showError('Enter a Threads post URL');
+    trackEvent('resolve_error', { reason: 'empty_url' });
     return;
   }
   if (siteKey && !captchaToken) {
     showError('Complete the captcha first');
+    trackEvent('resolve_error', { reason: 'captcha_required' });
     renderTurnstile();
     return;
   }
@@ -226,13 +239,28 @@ async function loadMedia() {
     session = data;
     setProgress(true, 'Ready', 100);
     renderResults(data);
-    if (!data.media.videos.length && !data.media.images.length) {
+    const videoCount = data.media.videos.length;
+    const imageCount = data.media.images.length;
+    if (!videoCount && !imageCount) {
       showError('No media found in this post.');
+      trackEvent('resolve_error', { reason: 'no_media' });
+    } else {
+      trackEvent('resolve_success', {
+        video_count: videoCount,
+        image_count: imageCount,
+      });
     }
   } catch (e) {
     const msg = e.message || 'Load failed';
     showError(msg);
     if (/invalid url|invalid_url/i.test(msg)) $('postUrl').classList.add('invalid');
+    let reason = 'load_failed';
+    if (/invalid url|invalid_url/i.test(msg)) reason = 'invalid_url';
+    else if (/private|restricted/i.test(msg)) reason = 'private_or_restricted';
+    else if (/deleted|not found|404/i.test(msg)) reason = 'not_found';
+    else if (/rate|limit/i.test(msg)) reason = 'rate_limited';
+    else if (/captcha/i.test(msg)) reason = 'captcha';
+    trackEvent('resolve_error', { reason });
   } finally {
     setLoading(false);
     busy = false;
@@ -259,6 +287,8 @@ if ('serviceWorker' in navigator) {
     }
   });
 }
+
+initAnalytics();
 
 loadAppConfig().then(() => {
   if (!siteKey) return;

@@ -2,6 +2,9 @@ name = "downloadthreads"
 compatibility_date = "2024-09-23"
 pages_build_output_dir = "."
 
+# Note: root 404.html disables Pages SPA fallback to index.html for unknown paths
+# (see Cloudflare “Serving Pages” docs). Do not add Workers-only [assets] here.
+
 # Recommended for stronger IP rate limits (Cache API fallback works without it).
 # npx wrangler kv namespace create APP_KV
 # [[kv_namespaces]]

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Disallow: /api/
+Disallow: /spike-api.html
+
+Sitemap: https://downloadthreads.com/sitemap.xml

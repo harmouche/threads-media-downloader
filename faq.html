@@ -5,11 +5,88 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Frequently asked questions about downloading public Threads media with downloadthreads.">
   <title>FAQ – downloadthreads</title>
+  <link rel="canonical" href="https://downloadthreads.com/faq.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="downloadthreads">
+  <meta property="og:title" content="FAQ – downloadthreads">
+  <meta property="og:description" content="Frequently asked questions about downloading public Threads media with downloadthreads.">
+  <meta property="og:url" content="https://downloadthreads.com/faq.html">
+  <meta property="og:image" content="https://downloadthreads.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FAQ – downloadthreads">
+  <meta name="twitter:description" content="Frequently asked questions about downloading public Threads media with downloadthreads.">
+  <meta name="twitter:image" content="https://downloadthreads.com/og-image.png">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Where are files saved after download?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Usually in your browser’s Downloads folder. Exact location depends on your device and browser settings."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does the video play instead of downloading?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Some browsers stream MP4 links inline. Use Open raw link, then right-click (or long-press) → Save as…"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this work on mobile?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Paste a public Threads link in your mobile browser. After download, move the file into Photos or Files with your device’s file manager."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I download private Threads posts?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. downloadthreads only resolves public posts. Private, restricted, or deleted posts return an error."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you store my downloads or history?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. We do not host media. Links resolve to Meta CDN. We do not keep a download history. Optional rate-limit counters may store IP hashes temporarily if enabled."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is downloadthreads free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The web MVP is free to use. No account required."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What URL formats are supported?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "threads.com/@user/post/CODE, threads.com/t/CODE, matching threads.net hosts, and public share links that redirect to a canonical post."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <header class="site-header">
@@ -70,5 +147,12 @@
     <p>downloadthreads does not host videos or images. Resolved links point at Meta CDN.</p>
     <p>Not affiliated with Meta Platforms, Inc. or Threads.</p>
   </footer>
+  <script>
+    window.__GA_MEASUREMENT_ID = '';
+  </script>
+  <script type="module">
+    import { initAnalytics } from './js/analytics.js';
+    initAnalytics();
+  </script>
 </body>
 </html>
