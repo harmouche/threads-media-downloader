@@ -76,8 +76,16 @@ export function htmlContainsPostId(html: string, postId: string): boolean {
   return patterns.some((re) => re.test(html));
 }
 
+function isStaticSiteAssetUrl(url: string): boolean {
+  // Meta UI chrome (not user post media), e.g. static.cdninstagram.com/rsrc.php/...mp4
+  if (/rsrc\.php|\/rsrc\//i.test(url)) return true;
+  if (/static\.cdninstagram\.com/i.test(url) && !/\/t\d+\.|\/o1\//i.test(url)) return true;
+  if (/\/weblite\//i.test(url)) return true;
+  return false;
+}
+
 export function isPostMediaUrl(url: string): boolean {
-  if (isProfilePicUrl(url) || isThumbnailUrl(url)) return false;
+  if (isProfilePicUrl(url) || isThumbnailUrl(url) || isStaticSiteAssetUrl(url)) return false;
   if (/\.mp4|o1\/v\//i.test(url)) return true;
   const tag = decodeEfgTag(url);
   if (/FEED/i.test(tag) && !/cover_frame|video_default/i.test(tag)) return true;
@@ -86,7 +94,7 @@ export function isPostMediaUrl(url: string): boolean {
 }
 
 function scoreMediaUrl(url: string): number {
-  if (isProfilePicUrl(url) || isThumbnailUrl(url)) return -1000;
+  if (isProfilePicUrl(url) || isThumbnailUrl(url) || isStaticSiteAssetUrl(url)) return -1000;
   if (/\.mp4|o1\/v\//i.test(url)) return 1000;
   if (/FEED/i.test(decodeEfgTag(url))) return 700;
   if (/t51\.(82787|71878)-15/i.test(url)) return 650;

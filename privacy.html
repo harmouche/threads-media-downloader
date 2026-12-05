@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Privacy policy for murderfans.com.">
+  <title>Privacy Policy – murderfans</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav">
+      <a class="brand" href="./">murder<span>fans</span></a>
+      <ul class="nav-links">
+        <li><a href="./how-to.html">How to</a></li>
+        <li><a href="./faq.html">FAQ</a></li>
+        <li><a href="./disclaimer.html">Disclaimer</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="shell">
+    <h1 class="page-title">Privacy Policy</h1>
+    <article class="prose">
+      <p>This policy describes what murderfans processes when you use the site.</p>
+      <h2>What we process</h2>
+      <ul>
+        <li>Post URLs you submit to the resolve API.</li>
+        <li>Turnstile tokens when captcha is enabled (verified with Cloudflare).</li>
+        <li>Standard request logs (time, status, post id, outcome) for reliability and abuse prevention.</li>
+        <li>Optional IP-based rate-limit counters in KV when that binding is configured.</li>
+      </ul>
+      <h2>What we do not do</h2>
+      <ul>
+        <li>We do not store downloaded media files.</li>
+        <li>We do not keep a personal download history account.</li>
+        <li>We do not sell personal information.</li>
+      </ul>
+      <h2>Third parties</h2>
+      <p>Media bytes are fetched from Meta CDN when possible. Abuse protection may use Cloudflare Turnstile. Hosting runs on Cloudflare Pages.</p>
+      <h2>Contact</h2>
+      <p>For privacy questions about this site, open an issue on the project repository that hosts this deployment.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <nav aria-label="Footer">
+      <a href="./how-to.html">How to</a>
+      <a href="./faq.html">FAQ</a>
+      <a href="./terms.html">Terms</a>
+      <a href="./privacy.html">Privacy</a>
+      <a href="./disclaimer.html">Disclaimer</a>
+    </nav>
+    <p>murderfans does not host videos or images. Resolved links point at Meta CDN.</p>
+    <p>Not affiliated with Meta Platforms, Inc. or Threads.</p>
+  </footer>
+</body>
+</html>

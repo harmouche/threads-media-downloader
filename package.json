@@ -1,9 +1,9 @@
 {
-  "name": "threads-media-downloader",
+  "name": "murderfans",
   "private": true,
   "scripts": {
     "dev": "wrangler pages dev .",
-    "deploy": "wrangler pages deploy . --project-name=threads-media-downloader",
+    "deploy": "wrangler pages deploy . --project-name=murderfans",
     "gate": "node scripts/spike-gate.mjs"
   },
   "devDependencies": {

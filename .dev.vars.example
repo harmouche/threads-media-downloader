@@ -1,4 +1,8 @@
 PROXY_HMAC_SECRET=replace-with-random-32-char-minimum-secret
-# Optional local dev (leave unset to skip captcha verification):
+
+# Local only: skip Turnstile + allow spike-gate without browser Origin quirks.
+ALLOW_INSECURE_DEV=true
+
+# Optional local Turnstile testing (leave unset when ALLOW_INSECURE_DEV=true):
 # TURNSTILE_SECRET_KEY=
 # TURNSTILE_SITE_KEY=

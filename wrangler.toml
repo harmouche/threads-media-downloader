@@ -1,8 +1,8 @@
-name = "threads-media-downloader"
+name = "murderfans"
 compatibility_date = "2024-09-23"
 pages_build_output_dir = "."
 
-# Optional: KV for IP rate limits only (not required; HMAC handles proxy auth).
+# Recommended for stronger IP rate limits (Cache API fallback works without it).
 # npx wrangler kv namespace create APP_KV
 # [[kv_namespaces]]
 # binding = "APP_KV"
@@ -11,6 +11,8 @@ pages_build_output_dir = "."
 [vars]
 # Public Turnstile site key (safe to expose). Set in Cloudflare Pages env for production.
 TURNSTILE_SITE_KEY = ""
+# Never set ALLOW_INSECURE_DEV in production Pages vars.
 
-# Set secrets via: npx wrangler pages secret put PROXY_HMAC_SECRET
-# npx wrangler pages secret put TURNSTILE_SECRET_KEY
+# Required secrets (production):
+#   npx wrangler pages secret put PROXY_HMAC_SECRET --project-name=murderfans
+#   npx wrangler pages secret put TURNSTILE_SECRET_KEY --project-name=murderfans

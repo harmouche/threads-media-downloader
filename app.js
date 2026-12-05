@@ -1,5 +1,4 @@
 import {
-  buildProxyUrl,
   downloadVariant,
   resolvePostViaApi,
   saveBlob,
@@ -12,6 +11,7 @@ let busy = false;
 let turnstileWidgetId = null;
 let captchaToken = '';
 let siteKey = '';
+let progressTimers = [];
 
 async function loadAppConfig() {
   const cfg = await (window.__appConfigPromise || Promise.resolve({ turnstileSiteKey: '' }));
@@ -20,19 +20,87 @@ async function loadAppConfig() {
 
 function showError(msg) {
   const el = $('error');
-  el.textContent = msg;
-  el.style.display = msg ? 'block' : 'none';
+  el.textContent = msg || '';
+  el.classList.toggle('on', Boolean(msg));
+}
+
+function clearProgressTimers() {
+  for (const t of progressTimers) clearTimeout(t);
+  progressTimers = [];
+}
+
+function setProgress(on, label = 'Resolving media…', width = 12) {
+  const wrap = $('progress');
+  const bar = $('progressBar');
+  const lab = $('progressLabel');
+  wrap.classList.toggle('on', on);
+  if (!on) {
+    clearProgressTimers();
+    bar.style.width = '0%';
+    return;
+  }
+  lab.textContent = label;
+  bar.style.width = `${width}%`;
+}
+
+function animateProgress() {
+  clearProgressTimers();
+  const steps = [
+    [18, 'Checking link…', 200],
+    [42, 'Fetching post…', 700],
+    [68, 'Extracting media…', 1400],
+    [88, 'Preparing downloads…', 2400],
+    [96, 'Almost done…', 4000],
+  ];
+  for (const [width, label, delay] of steps) {
+    progressTimers.push(setTimeout(() => setProgress(true, label, width), delay));
+  }
 }
 
 function setLoading(on) {
   $('loadBtn').disabled = on;
   $('postUrl').disabled = on;
-  $('skeleton').style.display = on ? 'block' : 'none';
-  $('results').style.display = on ? 'none' : $('results').innerHTML ? 'block' : 'none';
+  $('pasteBtn').disabled = on;
+  $('skeleton').classList.toggle('on', on);
+  if (on) {
+    $('results').style.display = 'none';
+    setProgress(true, 'Resolving media…', 10);
+    animateProgress();
+  } else {
+    setProgress(false);
+  }
+}
+
+function updatePasteButton() {
+  const has = Boolean($('postUrl').value.trim());
+  $('pasteBtn').textContent = has ? 'Clear' : 'Paste';
+}
+
+async function onPasteClick() {
+  const input = $('postUrl');
+  if (input.value.trim()) {
+    input.value = '';
+    updatePasteButton();
+    input.focus();
+    return;
+  }
+  if (!window.isSecureContext || !navigator.clipboard?.readText) {
+    showError('Clipboard paste needs HTTPS. Paste manually instead.');
+    return;
+  }
+  try {
+    const text = await navigator.clipboard.readText();
+    input.value = (text || '').trim();
+    updatePasteButton();
+    showError('');
+  } catch {
+    showError('Could not read clipboard. Paste manually.');
+  }
 }
 
 function renderTurnstile() {
   if (!siteKey || !window.turnstile) return;
+  captchaToken = '';
   if (turnstileWidgetId != null) {
     window.turnstile.reset(turnstileWidgetId);
     return;
@@ -77,7 +145,7 @@ function renderResults(data) {
     for (const v of group.variants) {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'btn sm secondary';
+      b.className = 'btn btn-sm accent';
       b.textContent = `Download ${variantLabel(v)}`;
       b.onclick = () => startDownload(v);
       btns.appendChild(b);
@@ -107,6 +175,8 @@ async function startDownload(variant) {
   busy = true;
   const modal = $('dlModal');
   modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
+  $('dlTitle').textContent = 'Downloading…';
   $('dlBar').style.width = '0%';
   $('dlLabel').textContent = 'Do not close this tab';
 
@@ -114,7 +184,7 @@ async function startDownload(variant) {
     const { blob, filename } = await downloadVariant(variant, {
       proxy_auth: session.proxy_auth,
       onProgress: (pct, label) => {
-        $('dlBar').style.width = pct + '%';
+        $('dlBar').style.width = `${pct}%`;
         if (label) $('dlLabel').textContent = label;
       },
     });
@@ -126,6 +196,7 @@ async function startDownload(variant) {
   } finally {
     setTimeout(() => {
       modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
       busy = false;
     }, 800);
   }
@@ -153,13 +224,15 @@ async function loadMedia() {
   try {
     const data = await resolvePostViaApi(url, { captchaToken: captchaToken || undefined });
     session = data;
+    setProgress(true, 'Ready', 100);
     renderResults(data);
     if (!data.media.videos.length && !data.media.images.length) {
       showError('No media found in this post.');
     }
   } catch (e) {
-    showError(e.message || 'Load failed');
-    if (/invalid url/i.test(e.message || '')) $('postUrl').classList.add('invalid');
+    const msg = e.message || 'Load failed';
+    showError(msg);
+    if (/invalid url|invalid_url/i.test(msg)) $('postUrl').classList.add('invalid');
   } finally {
     setLoading(false);
     busy = false;
@@ -168,9 +241,24 @@ async function loadMedia() {
 }
 
 $('loadBtn').addEventListener('click', loadMedia);
+$('pasteBtn').addEventListener('click', onPasteClick);
+$('postUrl').addEventListener('input', updatePasteButton);
 $('postUrl').addEventListener('keydown', (e) => {
   if (e.key === 'Enter') loadMedia();
 });
+
+updatePasteButton();
+
+// Clear leftover StreamSaver service workers from earlier builds.
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.getRegistrations().then((regs) => {
+    for (const reg of regs) {
+      if (/streamsaver/i.test(reg.scope)) {
+        reg.unregister().catch(() => {});
+      }
+    }
+  });
+}
 
 loadAppConfig().then(() => {
   if (!siteKey) return;

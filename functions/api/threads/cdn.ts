@@ -7,6 +7,7 @@ import type { ProxyAuth } from '../../_lib/types';
 import {
   checkRateLimit,
   clientIp,
+  downloadLimitFor,
   errorResponse,
 } from '../../_lib/rate-limit';
 
@@ -14,14 +15,25 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
   const { request, env, waitUntil } = context;
   const ip = clientIp(request);
 
-  const allowed = await checkRateLimit(env.APP_KV, `dl:${ip}`, 60);
-  if (!allowed) return errorResponse('Too many downloads. Try again later.', 429);
+  if (!env.PROXY_HMAC_SECRET) {
+    console.error('cdn: PROXY_HMAC_SECRET not configured');
+    return errorResponse('Server misconfigured.', 500, undefined, 'misconfigured');
+  }
+
+  const downloadLimit = downloadLimitFor(env);
+  const allowed = await checkRateLimit(env.APP_KV, `dl:${ip}`, downloadLimit);
+  if (!allowed) {
+    console.log('cdn rate_limited', JSON.stringify({ ip, limit: downloadLimit }));
+    return errorResponse('Too many downloads. Try again later.', 429, undefined, 'rate_limit');
+  }
 
   const url = new URL(request.url);
   const uParam = url.searchParams.get('u');
   const authParam = url.searchParams.get('auth');
 
-  if (!uParam || !authParam) return errorResponse('Missing u or auth parameter.', 400);
+  if (!uParam || !authParam) {
+    return errorResponse('Missing u or auth parameter.', 400, undefined, 'bad_request');
+  }
 
   let cdnUrl: string;
   let auth: ProxyAuth;
@@ -29,18 +41,19 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
     cdnUrl = base64urlDecode(uParam);
     auth = JSON.parse(base64urlDecode(authParam)) as ProxyAuth;
   } catch {
-    return errorResponse('Invalid u or auth encoding.', 400);
-  }
-
-  if (!env.PROXY_HMAC_SECRET) {
-    console.error('cdn: PROXY_HMAC_SECRET not configured');
-    return errorResponse('Server misconfigured.', 500);
+    return errorResponse('Invalid u or auth encoding.', 400, undefined, 'bad_request');
   }
 
   const valid = await verifyProxyAuth(env.PROXY_HMAC_SECRET, auth, cdnUrl);
-  if (!valid) return errorResponse('Invalid or expired download authorization.', 403);
+  if (!valid) {
+    console.log('cdn auth_failed', auth.post_id || 'unknown');
+    return errorResponse('Invalid or expired download authorization.', 403, undefined, 'auth');
+  }
 
-  if (!isAllowedCdnUrl(cdnUrl)) return errorResponse('URL not allowed.', 403);
+  if (!isAllowedCdnUrl(cdnUrl)) {
+    console.log('cdn url_blocked', auth.post_id || 'unknown');
+    return errorResponse('URL not allowed.', 403, undefined, 'url_blocked');
+  }
 
   const cacheKey = new Request(cdnUrl, { method: 'GET' });
   const cache = caches.default;
@@ -60,13 +73,18 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
   }
 
   if (!upstream.ok) {
-    console.log('cdn: upstream fail', upstream.status, auth.post_id);
-    return errorResponse('Could not fetch media from CDN.', 502);
+    console.log('cdn upstream_fail', JSON.stringify({ status: upstream.status, postId: auth.post_id }));
+    return errorResponse('Could not fetch media from CDN.', 502, undefined, 'upstream');
   }
+
+  console.log(
+    'cdn ok',
+    JSON.stringify({ postId: auth.post_id, cache: upstream.headers.get('cf-cache-status') || 'UNKNOWN' })
+  );
 
   const contentType = upstream.headers.get('Content-Type') || 'application/octet-stream';
   const ext = contentType.includes('video') ? 'mp4' : contentType.includes('png') ? 'png' : 'jpg';
-  const filename = `threads-media.${ext}`;
+  const filename = `murderfans.${ext}`;
 
   const headers = new Headers(upstream.headers);
   headers.set('Content-Type', contentType);

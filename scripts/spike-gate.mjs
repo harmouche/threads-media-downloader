@@ -29,9 +29,14 @@ function b64urlEncode(str) {
 }
 
 async function resolveUrl(url) {
+  const origin = new URL(BASE).origin;
   const res = await fetch(`${BASE}/api/threads/post/media`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      Origin: origin,
+      Referer: `${origin}/`,
+    },
     body: JSON.stringify({ url }),
   });
   const data = await res.json();

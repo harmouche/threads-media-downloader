@@ -1,18 +1,21 @@
 # Baseline: Cloudflare API path
 
-Date: 2026-06-26 (gate PASS)
+Date: 2026-12-05 (gate PASS after murderfans.com rebuild; prior pass 2026-06-26)
 
 ## Architecture (current)
 
 | Layer | Approach |
 |-------|----------|
-| Hosting | Cloudflare Pages + Functions |
+| Hosting | Cloudflare Pages + Functions (`murderfans`) |
 | Discovery | oEmbed fast-path → server fetch embed/page → JSON/HTML parse |
+| URL forms | `/@user/post/`, `/t/`, `threads.net`, public `/share/` redirect |
 | Download | Direct CDN fetch; fallback HMAC proxy `/api/threads/cdn` |
 | Proxy auth | **Per-post HMAC** `proxy_auth` (required) |
-| Resolve abuse | Turnstile (recommended); optional KV IP limits |
+| Resolve abuse | Turnstile required in prod; Origin/Referer check; Cache API IP limits (20/hr); optional KV |
+| Errors | Structured `{ error, code }` (`invalid_url`, `private`, `deleted`, `no_media`, …) |
 | Video | StreamSaver MP4 when possible |
 | Parser UA | `facebookexternalhit` for SSR embed HTML |
+| Product pages | `/`, how-to, FAQ, terms, privacy, disclaimer |
 
 ## Test matrix
 

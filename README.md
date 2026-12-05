@@ -1,23 +1,28 @@
-# Threads Media Downloader
+# murderfans
 
-Cloudflare Pages app with a resolve API and direct MP4/JPEG downloads.
+Cloudflare Pages app that resolves public Threads posts and lets users download MP4/JPEG media.
 
-**Stack:** Cloudflare Pages Functions, **per-post HMAC** CDN proxy, optional Turnstile, StreamSaver for large videos.
+**Product:** [murderfans.com](https://murderfans.com)  
+**Stack:** Cloudflare Pages Functions, per-post HMAC CDN proxy, optional Turnstile, StreamSaver for large videos.
+
+Modeled on the public resolve → CDN-link pattern used by sites like [fdown.net](https://fdown.net/) (see `docs/rea-fdown-findings.md`). Threads discovery uses oEmbed + embed HTML parsing, not Facebook scrape logic.
 
 Server fetch uses the `facebookexternalhit` user agent so Meta returns embed HTML with CDN URLs (standard browser UAs often get a JS shell).
 
-## Auth model (no KV required)
+## Abuse / auth model
 
 | Layer | Role |
 |-------|------|
 | **HMAC `proxy_auth`** | Required. Scopes CDN proxy downloads to URLs from a resolve (15 min). |
-| **Turnstile** | Recommended on resolve in production. |
-| **KV** | Optional. IP rate limits only if you bind `APP_KV`. Not used for download tokens. |
+| **Turnstile** | Required in production. Local skip only with `ALLOW_INSECURE_DEV=true`. |
+| **Same-origin** | Resolve API requires matching `Origin`/`Referer` (unless insecure dev). |
+| **IP rate limits** | Always on via Cache API (20 resolves / 40 proxy downloads per IP per hour). |
+| **KV** | Optional stronger rate-limit store if you bind `APP_KV`. |
+| **CDN allowlist** | Proxy only fetches Meta CDN hosts. |
 
 ## Local dev
 
 ```bash
-cd threads-media-downloader
 npm install
 cp .dev.vars.example .dev.vars   # set PROXY_HMAC_SECRET
 npm run dev
@@ -29,28 +34,7 @@ Turnstile is **optional** locally: if `TURNSTILE_SECRET_KEY` is not set, the API
 
 ## Deploy (Cloudflare Pages)
 
-1. Create a Pages project linked to this repo (or use existing `threads-media-downloader`).
-2. Set secrets:
-   ```bash
-   npx wrangler pages secret put PROXY_HMAC_SECRET --project-name=threads-media-downloader
-   npx wrangler pages secret put TURNSTILE_SECRET_KEY --project-name=threads-media-downloader
-   ```
-3. Set `TURNSTILE_SITE_KEY` in Cloudflare Pages **environment variables** (public; served via `GET /api/config`).
-4. Deploy:
-   ```bash
-   npm run deploy
-   ```
-5. **Retire GitHub Pages:** In the repo Settings → Pages, disable the old GitHub Pages source or point DNS to your `*.pages.dev` / custom domain instead.
-
-### Optional: KV rate limits
-
-Only if you want per-IP throttling beyond Turnstile + HMAC:
-
-```bash
-npx wrangler kv namespace create APP_KV
-```
-
-Uncomment `[[kv_namespaces]]` in `wrangler.toml`, set the namespace id, redeploy.
+See [DEPLOY.md](./DEPLOY.md). Project name: `murderfans`.
 
 ## Ship gate
 
@@ -61,11 +45,22 @@ npm run gate  # terminal 2 — writes spike-api-results.json
 
 ## Usage
 
-1. Paste a public Threads URL (`threads.com/@user/post/CODE` or `threads.com/t/CODE`)
-2. Click **Load media** (complete captcha when Turnstile is enabled)
-3. Pick a quality and **Download**, or use **Open raw link**
+1. Paste a public Threads URL (`threads.com/@user/post/CODE`, `threads.com/t/CODE`, or a public share link)
+2. Click **Download** (complete captcha when Turnstile is enabled)
+3. Pick a quality and save, or use **Open raw link**
 
 Videos save as MP4; images as JPEG.
+
+## Pages
+
+| Path | Purpose |
+|------|---------|
+| `/` | Paste → resolve → download |
+| `/how-to.html` | Desktop + mobile steps |
+| `/faq.html` | Common questions |
+| `/terms.html` | Terms of use |
+| `/privacy.html` | Privacy policy |
+| `/disclaimer.html` | Meta non-affiliation |
 
 ## Privacy
 
@@ -78,14 +73,17 @@ Videos save as MP4; images as JPEG.
 
 ## Module source
 
-Browser module is built from `../social-media-downloader`:
+Browser module is built from `../social-media-downloader` when available:
 
 ```bash
 cd ../social-media-downloader
 npm run build && npm run copy
 ```
 
+Vendored copy lives at `lib/threads-downloader.esm.js`.
+
 ## Spike / baseline
 
 - `spike-api.html` — API ship gate
 - `BASELINE.md` — test matrix and gate results
+- `docs/rea-fdown-findings.md` — fdown.net public flow notes
