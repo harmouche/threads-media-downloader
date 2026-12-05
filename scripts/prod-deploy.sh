@@ -9,7 +9,7 @@ echo "==> Checking Cloudflare auth"
 npx wrangler whoami
 
 echo "==> Deploying static + Functions"
-npx wrangler pages deploy . --project-name="$PROJECT"
+npx wrangler pages deploy . --project-name="$PROJECT" --branch=main
 
 echo "==> Done. Next:"
 echo "1) Set secrets:"

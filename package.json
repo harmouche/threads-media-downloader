@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "dev": "wrangler pages dev .",
-    "deploy": "wrangler pages deploy . --project-name=downloadthreads",
+    "deploy": "wrangler pages deploy . --project-name=downloadthreads --branch=main",
     "gate": "node scripts/spike-gate.mjs"
   },
   "devDependencies": {

@@ -9,10 +9,12 @@ pages_build_output_dir = "."
 # id = "<your-kv-namespace-id>"
 
 [vars]
-# Public Turnstile site key (safe to expose). Set in Cloudflare Pages env for production.
-TURNSTILE_SITE_KEY = ""
+# Public Turnstile site key (safe to expose in repo / frontend).
+TURNSTILE_SITE_KEY = "0x4AAAAAAGhnGsry1hr_f59a"
 # Never set ALLOW_INSECURE_DEV in production Pages vars.
 
-# Required secrets (production):
+# Required secrets (production + preview):
 #   npx wrangler pages secret put PROXY_HMAC_SECRET --project-name=downloadthreads
 #   npx wrangler pages secret put TURNSTILE_SECRET_KEY --project-name=downloadthreads
+#   npx wrangler pages secret put PROXY_HMAC_SECRET --project-name=downloadthreads --env preview
+#   npx wrangler pages secret put TURNSTILE_SECRET_KEY --project-name=downloadthreads --env preview

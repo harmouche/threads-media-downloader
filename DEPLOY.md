@@ -16,14 +16,19 @@ Generate a new production secret (do not reuse `.dev.vars`):
 openssl rand -hex 32
 npx wrangler pages secret put PROXY_HMAC_SECRET --project-name=downloadthreads
 npx wrangler pages secret put TURNSTILE_SECRET_KEY --project-name=downloadthreads
+
+# Preview deployments (unique *.pages.dev URLs / non-production branch) need the same secrets:
+npx wrangler pages secret put PROXY_HMAC_SECRET --project-name=downloadthreads --env preview
+npx wrangler pages secret put TURNSTILE_SECRET_KEY --project-name=downloadthreads --env preview
 ```
 
 Create a Turnstile widget at https://dash.cloudflare.com → Turnstile  
 (hostnames: `downloadthreads.com`, `www.downloadthreads.com`, and your `*.pages.dev`).
 
-Add the **site key** as Pages env var `TURNSTILE_SITE_KEY`.
+Add the **site key** as Pages env var `TURNSTILE_SITE_KEY` for **both Production and Preview**.
 
 **Do not** set `ALLOW_INSECURE_DEV` in production. Without Turnstile secret, resolve returns `503 misconfigured`.
+A 500 `Server misconfigured.` means `PROXY_HMAC_SECRET` is missing on that environment (preview vs production).
 
 ## 3. Optional but recommended: KV rate limits
 
@@ -63,6 +68,23 @@ If Deploy command is left as `npx wrangler deploy`, the build fails with:
 - `Missing entry-point to Worker script or to assets directory`
 
 After changing Deploy command, retry the failed deployment (or push an empty commit / re-run build).
+
+### Fix auth error 10000 on `wrangler pages deploy`
+
+Workers Builds injects `CLOUDFLARE_API_TOKEN`. The default build token can deploy **Workers**, but not **Pages**.
+
+If logs say `Authentication error [code: 10000]` against `/pages/projects/downloadthreads`:
+
+1. Open https://dash.cloudflare.com/profile/api-tokens
+2. Edit the token used by this project's Builds (or create a new User API Token)
+3. Grant at least:
+   - **Account** → **Cloudflare Pages** → **Edit**
+   - **User** → **Memberships** → **Read**
+   - **Account** → **Account Settings** → **Read** (recommended)
+4. In the project → Settings → Builds, set **API token** to that token
+5. Confirm a Pages project named `downloadthreads` exists (Workers & Pages → Create → Pages). Create it once if missing, then retry the build.
+
+Alternatively, use **Pages Git integration** instead of Workers Builds + `wrangler pages deploy`: connect the repo under a Pages project, set build command `exit 0`, output directory `/`, and leave deploy to Pages (no custom deploy command / token for pages deploy).
 
 ## 5. Custom domain + edge abuse controls
 
