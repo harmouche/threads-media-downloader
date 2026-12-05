@@ -19,7 +19,7 @@ Crawl, measure, baseline. Day-7 success is crawlable + submitted + baselines fil
 |----------|--------|
 | Google Search Console | **Pending** verify + sitemap submit (no CLI; Google/Bing ping endpoints retired: Google 404, Bing 410) |
 | Bing Webmaster | **Pending** verify + sitemap submit |
-| GA4 Measurement ID | **Pending** — live HTML still has `window.__GA_MEASUREMENT_ID = ''` (needs `G-…` then redeploy) |
+| GA4 Measurement ID | **Set** `G-PHHFNQ127G` on public pages |
 | GSC ↔ GA4 link | Pending (after both exist) |
 
 ## Crawl / bot gate (CLI verified post-deploy)
@@ -105,13 +105,15 @@ Sheet: [phase0-baselines.md](./phase0-baselines.md). Tooling snapshot **2026-12-
 
 ## Analytics verify
 
-- [ ] Realtime pageview — blocked until GA4 ID set  
-- [ ] `resolve_success` / `resolve_error` / `download_click` — code live; no-op until ID set  
+- [ ] Realtime pageview on `/` (after deploy of `G-PHHFNQ127G`)
+- [ ] `resolve_success` after a public resolve with media
+- [ ] `resolve_error` (empty URL or bad URL)
+- [ ] `download_click` (proxy Download and/or Open raw link)
 
-## Remaining human ops (cannot finish via current CLIs)
+## Remaining human ops
 
-1. Create GA4 Web stream → put `G-…` into every public page’s `window.__GA_MEASUREMENT_ID` → `npm run deploy`  
-2. Verify property in [Google Search Console](https://search.google.com/search-console) + [Bing Webmaster](https://www.bing.com/webmasters)  
+1. Confirm GA4 Realtime/DebugView shows pageview + custom events  
+2. Finish Search Console verify (HTML file deployed) + Bing Webmaster  
 3. Submit `https://downloadthreads.com/sitemap.xml` in both dashboards  
 4. URL Inspection for `/`, `/how-to.html`, `/faq.html`  
 5. Run the 20 AI prompts across ChatGPT / Perplexity / Gemini / Copilot / Google AI Mode; fill [phase0-baselines.md](./phase0-baselines.md)  
