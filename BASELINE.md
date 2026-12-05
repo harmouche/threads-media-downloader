@@ -1,12 +1,12 @@
 # Baseline: Cloudflare API path
 
-Date: 2026-12-05 (gate PASS after murderfans.com rebuild; prior pass 2026-06-26)
+Date: 2026-12-05 (gate PASS after downloadthreads.com rebuild; prior pass 2026-06-26)
 
 ## Architecture (current)
 
 | Layer | Approach |
 |-------|----------|
-| Hosting | Cloudflare Pages + Functions (`murderfans`) |
+| Hosting | Cloudflare Pages + Functions (`downloadthreads`) |
 | Discovery | oEmbed fast-path → server fetch embed/page → JSON/HTML parse |
 | URL forms | `/@user/post/`, `/t/`, `threads.net`, public `/share/` redirect |
 | Download | Direct CDN fetch; fallback HMAC proxy `/api/threads/cdn` |

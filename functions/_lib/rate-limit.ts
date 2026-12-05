@@ -46,7 +46,7 @@ async function checkRateLimitCache(key: string, limit: number): Promise<boolean>
   const now = Math.floor(Date.now() / 1000);
   const windowId = Math.floor(now / WINDOW_SEC);
   const cacheKey = new Request(
-    `https://murderfans.internal/rate/${encodeURIComponent(key)}/${windowId}`
+    `https://downloadthreads.internal/rate/${encodeURIComponent(key)}/${windowId}`
   );
   const cache = caches.default;
 

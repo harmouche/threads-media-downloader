@@ -84,7 +84,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
 
   const contentType = upstream.headers.get('Content-Type') || 'application/octet-stream';
   const ext = contentType.includes('video') ? 'mp4' : contentType.includes('png') ? 'png' : 'jpg';
-  const filename = `murderfans.${ext}`;
+  const filename = `downloadthreads.${ext}`;
 
   const headers = new Headers(upstream.headers);
   headers.set('Content-Type', contentType);

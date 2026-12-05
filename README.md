@@ -1,8 +1,8 @@
-# murderfans
+# downloadthreads
 
 Cloudflare Pages app that resolves public Threads posts and lets users download MP4/JPEG media.
 
-**Product:** [murderfans.com](https://murderfans.com)  
+**Product:** [downloadthreads.com](https://downloadthreads.com)  
 **Stack:** Cloudflare Pages Functions, per-post HMAC CDN proxy, optional Turnstile, StreamSaver for large videos.
 
 Modeled on the public resolve → CDN-link pattern used by sites like [fdown.net](https://fdown.net/) (see `docs/rea-fdown-findings.md`). Threads discovery uses oEmbed + embed HTML parsing, not Facebook scrape logic.
@@ -34,7 +34,7 @@ Turnstile is **optional** locally: if `TURNSTILE_SECRET_KEY` is not set, the API
 
 ## Deploy (Cloudflare Pages)
 
-See [DEPLOY.md](./DEPLOY.md). Project name: `murderfans`.
+See [DEPLOY.md](./DEPLOY.md). Project name: `downloadthreads`.
 
 ## Ship gate
 

@@ -1,4 +1,4 @@
-# Deploy checklist (murderfans.com)
+# Deploy checklist (downloadthreads.com)
 
 Run after `npm run gate` passes.
 
@@ -14,12 +14,12 @@ Generate a new production secret (do not reuse `.dev.vars`):
 
 ```bash
 openssl rand -hex 32
-npx wrangler pages secret put PROXY_HMAC_SECRET --project-name=murderfans
-npx wrangler pages secret put TURNSTILE_SECRET_KEY --project-name=murderfans
+npx wrangler pages secret put PROXY_HMAC_SECRET --project-name=downloadthreads
+npx wrangler pages secret put TURNSTILE_SECRET_KEY --project-name=downloadthreads
 ```
 
 Create a Turnstile widget at https://dash.cloudflare.com → Turnstile  
-(hostnames: `murderfans.com`, `www.murderfans.com`, and your `*.pages.dev`).
+(hostnames: `downloadthreads.com`, `www.downloadthreads.com`, and your `*.pages.dev`).
 
 Add the **site key** as Pages env var `TURNSTILE_SITE_KEY`.
 
@@ -43,7 +43,7 @@ npm run deploy
 
 ## 5. Custom domain + edge abuse controls
 
-In Cloudflare Pages → **murderfans** → Custom domains, attach `murderfans.com`.
+In Cloudflare Pages → **downloadthreads** → Custom domains, attach `downloadthreads.com`.
 
 In the Cloudflare zone for that domain:
 
@@ -61,7 +61,7 @@ In the Cloudflare zone for that domain:
 4. Download via button
 5. Confirm bare `curl` without Origin/captcha fails:
    ```bash
-   curl -sS -X POST "https://murderfans.com/api/threads/post/media" \
+   curl -sS -X POST "https://downloadthreads.com/api/threads/post/media" \
      -H "Content-Type: application/json" \
      -d '{"url":"https://www.threads.com/@threads/post/DI33nzTAHgT"}'
    # expect 403 forbidden_origin or captcha / 503 if misconfigured
@@ -81,4 +81,4 @@ In the Cloudflare zone for that domain:
 
 ## 7. Retire old hosts
 
-Disable older Pages/GitHub Pages sources so only `murderfans` serves traffic.
+Disable older Pages/GitHub Pages sources so only `downloadthreads` serves traffic.

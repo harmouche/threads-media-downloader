@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="downloadthreads">
+  <rect width="32" height="32" rx="8" fill="#0c1210"/>
+  <path
+    fill="#3dd6a5"
+    d="M16 7a1.5 1.5 0 0 1 1.5 1.5v8.38l2.44-2.44a1.5 1.5 0 1 1 2.12 2.12l-5 5a1.5 1.5 0 0 1-2.12 0l-5-5a1.5 1.5 0 1 1 2.12-2.12l2.44 2.44V8.5A1.5 1.5 0 0 1 16 7z"
+  />
+  <path
+    fill="#f4f7f4"
+    d="M8 22.5A1.5 1.5 0 0 1 9.5 21h13a1.5 1.5 0 0 1 0 3h-13A1.5 1.5 0 0 1 8 22.5z"
+  />
+</svg>
