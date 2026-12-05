@@ -37,9 +37,32 @@ Uncomment `[[kv_namespaces]]` in `wrangler.toml`, set the id, redeploy.
 
 ## 4. Deploy
 
+Local / direct upload:
+
 ```bash
 npm run deploy
 ```
+
+### Git + Workers Builds (dashboard)
+
+This repo is a **Pages** project (`pages_build_output_dir` + `functions/`). Do **not** use the default Workers deploy command.
+
+In Cloudflare → Workers & Pages → **downloadthreads** → Settings → Builds:
+
+| Setting | Value |
+|---------|--------|
+| Build command | `exit 0` (static site; no compile step) |
+| Deploy command | `npm run deploy` |
+| Root directory | `/` (repo root) |
+
+`npm run deploy` runs `wrangler pages deploy . --project-name=downloadthreads`.
+
+If Deploy command is left as `npx wrangler deploy`, the build fails with:
+
+- warning that this is a Pages project
+- `Missing entry-point to Worker script or to assets directory`
+
+After changing Deploy command, retry the failed deployment (or push an empty commit / re-run build).
 
 ## 5. Custom domain + edge abuse controls
 
