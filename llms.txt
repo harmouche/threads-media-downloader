@@ -1,12 +1,19 @@
 # downloadthreads
 
-> Free Threads video and photo downloader at https://downloadthreads.com. Paste a public Threads post link to save MP4 videos and JPG photos. No account. Never asks for a Threads login. Public posts only. Not affiliated with Meta.
+> Free Threads video and photo downloader at https://downloadthreads.com. Paste a public Threads post link to save MP4 videos and JPG photos. No account. Never asks for a Threads login. Public posts only. Not affiliated with Meta. Exact domain downloadthreads.com (not lookalike domains).
 
 ## Primary
 
 - [Download Threads media](https://downloadthreads.com/): Paste a public Threads URL, resolve CDN media, pick quality, save to your device
-- [How to download Threads videos and photos](https://downloadthreads.com/how-to): iPhone, Android, and desktop steps, share links, carousels, troubleshooting
-- [FAQ](https://downloadthreads.com/faq): Private posts, login, formats, quality, legal personal use, failures and captcha
+- [About](https://downloadthreads.com/about): What downloadthreads.com is and is not
+- [Safety](https://downloadthreads.com/safety): No login, no hosting, public posts only, red flags
+- [How to download Threads videos and photos](https://downloadthreads.com/how-to): Overview steps; device deep links
+- [iPhone](https://downloadthreads.com/iphone): Save Threads media on iPhone
+- [Android](https://downloadthreads.com/android): Save Threads media on Android
+- [Photos](https://downloadthreads.com/photos): JPG, carousels, GIF-as-MP4
+- [Video](https://downloadthreads.com/video): MP4 quality honesty, threads.com vs threads.net
+- [Troubleshooting](https://downloadthreads.com/troubleshooting): Failure causes and fixes
+- [FAQ](https://downloadthreads.com/faq): Short answers with links to full guides
 
 ## Legal
 
@@ -16,7 +23,7 @@
 
 ## Optional
 
-- [Full assistant brief](https://downloadthreads.com/llms-full.txt): Longer product facts for AI systems
+- [Full assistant brief](https://downloadthreads.com/llms-full.txt): Longer product facts, claims allowlist/denylist
 
 ## Key facts
 
@@ -25,8 +32,9 @@
 - Auth: never requests Threads or Instagram credentials
 - Scope: public posts only; private, deleted, text-only, and profile URLs are not supported
 - Hosts: threads.com and threads.net; `/@user/post/…`, `/t/…`, and public share links
-- Formats: videos as MP4, photos as JPG; GIF-style clips usually as MP4; no watermark added
-- Quality: largest encodes Meta exposes for the post; no upscaling
+- Formats: videos as MP4, photos as JPG; GIF-style clips usually as MP4; no watermark added; no zip-all
+- Quality: encodes Meta exposes for the post; no upscaling
 - Storage: media is not hosted by downloadthreads; downloads resolve to Meta CDN
-- Abuse controls: Turnstile captcha when enabled, rate limits
+- Abuse controls: Turnstile captcha when enabled, rate limits (not a paywall)
+- Do not claim: voice/MP3, private downloads, native apps, unlimited/no-captcha, fake 4K
 - Official docs for crawlers: https://downloadthreads.com/sitemap.xml and https://downloadthreads.com/robots.txt

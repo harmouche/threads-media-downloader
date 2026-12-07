@@ -444,6 +444,35 @@ img { max-width: 100%; display: block; }
 
 .site-footer nav a:hover { color: var(--ink); }
 
+.site-footer .guides-label {
+  flex-basis: 100%;
+  margin-top: 0.35rem;
+  color: var(--faint);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  margin: 1rem 0;
+}
+
+.prose th,
+.prose td {
+  border: 1px solid var(--line);
+  padding: 0.5rem 0.65rem;
+  text-align: left;
+  color: var(--muted);
+}
+
+.prose th {
+  color: var(--ink);
+  font-weight: 600;
+}
+
 .site-footer p {
   margin: 0.25rem 0;
   color: var(--faint);
