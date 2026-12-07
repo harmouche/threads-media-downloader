@@ -97,7 +97,7 @@ Fill [phase1-baselines.md](./phase1-baselines.md) 7–14 days post-ship. See har
 | Pretty URL canonicals + sitemap + `.html` 301 | Shipped 2026-12-07 |
 | Legal OG dims | Shipped 2026-12-07 |
 | Deploy | **Done** gap-close → `https://03f68ca1.downloadthreads.pages.dev` (apex updated). Verified: pretty URLs 200, `*.html` 301, CTAs live, results PNG 200 |
-| Rich Results Test | Owner: `/faq` and `/how-to` |
+| Rich Results Test | Done 2026-12-07: Breadcrumbs valid on `/faq` and `/how-to`. FAQ/HowTo rich results are retired by Google (markup kept for other engines / grounding). Duplicate breadcrumb JSON-LD removed. |
 | GSC URL Inspection | Owner: `/`, `/how-to`, `/faq` |
 | `llms.txt` / `llms-full.txt` | Added for non-Google assistants; Google Search does not use these for ranking |
 | Home Organization + WebSite JSON-LD | Added for clearer entity grounding |
