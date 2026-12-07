@@ -4,7 +4,8 @@
   "scripts": {
     "dev": "wrangler pages dev .",
     "deploy": "wrangler pages deploy . --project-name=downloadthreads --branch=main",
-    "gate": "node scripts/spike-gate.mjs"
+    "gate": "node scripts/spike-gate.mjs",
+    "baseline:ai": "node scripts/ai-baseline.mjs"
   },
   "devDependencies": {
     "wrangler": "^4.0.0"

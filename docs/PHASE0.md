@@ -17,10 +17,10 @@ Crawl, measure, baseline. Day-7 success is crawlable + submitted + baselines fil
 
 | Property | Status |
 |----------|--------|
-| Google Search Console | **Pending** verify + sitemap submit (no CLI; Google/Bing ping endpoints retired: Google 404, Bing 410) |
-| Bing Webmaster | **Pending** verify + sitemap submit |
-| GA4 Measurement ID | **Set** `G-PHHFNQ127G` on public pages |
-| GSC ↔ GA4 link | Pending (after both exist) |
+| Google Search Console | **Verified** (human, 2026-12-07) + sitemap submitted + URL Inspection on money URLs |
+| Bing Webmaster | **Verified** (human, 2026-12-07) + sitemap submitted |
+| GA4 Measurement ID | **Set** `G-PHHFNQ127G` on public pages; Realtime + custom events confirmed by owner |
+| GSC ↔ GA4 link | **Linked** (human, 2026-12-07) |
 
 ## Crawl / bot gate (CLI verified post-deploy)
 
@@ -60,12 +60,12 @@ curl -sI https://0900018d.downloadthreads.pages.dev/
 
 | URL | In sitemap | Live robots intent | Indexed |
 |-----|------------|--------------------|---------|
-| `/` | Yes | index | Pending GSC |
-| `/how-to.html` | Yes | index | Pending GSC |
-| `/faq.html` | Yes | index | Pending GSC |
-| `/terms.html` | Yes | index | Pending GSC |
-| `/privacy.html` | Yes | index | Pending GSC |
-| `/disclaimer.html` | Yes | index | Pending GSC |
+| `/` | Yes | index | Submitted / inspected in GSC (2026-12-07); wait for crawl |
+| `/how-to.html` | Yes | index | Submitted / inspected in GSC (2026-12-07); wait for crawl |
+| `/faq.html` | Yes | index | Submitted / inspected in GSC (2026-12-07); wait for crawl |
+| `/terms.html` | Yes | index | In sitemap |
+| `/privacy.html` | Yes | index | In sitemap |
+| `/disclaimer.html` | Yes | index | In sitemap |
 | `/spike-api.html` | No | noindex | Should stay absent |
 
 ## Organic baseline
@@ -94,30 +94,35 @@ Sheet: [phase0-baselines.md](./phase0-baselines.md). Tooling snapshot **2026-12-
 
 ## AI baseline
 
+Filled in [phase0-baselines.md](./phase0-baselines.md). Free-web Chrome extension runs **2026-12-07** unless noted.
+
 | Engine | Brand mention | URL citation | Status |
 |--------|---------------|--------------|--------|
-| ChatGPT | ~0 | ~0 | Pending interactive run |
-| Perplexity | ~0 | ~0 | Pending interactive run |
-| Google AI Overview/Mode | ~0 | ~0 | Pending interactive run |
-| Gemini | ~0 | ~0 | Pending interactive run |
-| Copilot | ~0 | ~0 | Pending interactive run |
-| Web-search synthesis proxy | ~0/20 | ~0/20 | **Confirmed** 2026-12-05: answers cite TapDL/Threadster/dlthreads/ThreadDown, not us |
+| ChatGPT (free web) | 10/19 | 2/19 | **Done** (prompt 14 timeout excluded) |
+| Claude (free web) | 3/20 | 1/20 | **Done** |
+| Perplexity (free web) | 3/20 | 1/20 | **Done** |
+| Gemini (free web) | 3/20 | 1/20 | **Done** |
+| Gemini API | 2/19 | 1/19 | **Done** 2026-12-05/06 (prompt 17 = 503) |
+| Google AI Overview/Mode | — | — | Optional / not automatable |
+| Copilot | — | — | Optional / not automatable |
+| Web-search synthesis proxy | ~0/20 | ~0/20 | **Confirmed** 2026-12-05 |
 
 ## Analytics verify
 
-- [ ] Realtime pageview on `/` (after deploy of `G-PHHFNQ127G`)
-- [ ] `resolve_success` after a public resolve with media
-- [ ] `resolve_error` (empty URL or bad URL)
-- [ ] `download_click` (proxy Download and/or Open raw link)
+- [x] Realtime pageview on `/` (`G-PHHFNQ127G`) — owner confirmed 2026-12-07
+- [x] `resolve_success` after a public resolve with media — owner confirmed
+- [x] `resolve_error` (empty URL or bad URL) — owner confirmed
+- [x] `download_click` (proxy Download and/or Open raw link) — owner confirmed
 
 ## Remaining human ops
 
-1. Confirm GA4 Realtime/DebugView shows pageview + custom events  
-2. Finish Search Console verify (HTML file deployed) + Bing Webmaster  
-3. Submit `https://downloadthreads.com/sitemap.xml` in both dashboards  
-4. URL Inspection for `/`, `/how-to.html`, `/faq.html`  
-5. Run the 20 AI prompts across ChatGPT / Perplexity / Gemini / Copilot / Google AI Mode; fill [phase0-baselines.md](./phase0-baselines.md)  
-6. Optional: Rich Results Test on FAQ/HowTo (HowToSection nesting may warn)
+1. ~~Confirm GA4 Realtime/DebugView shows pageview + custom events~~ **Done**  
+2. ~~Finish Search Console verify + Bing Webmaster~~ **Done**  
+3. ~~Submit sitemap in both dashboards~~ **Done**  
+4. ~~URL Inspection for `/`, `/how-to.html`, `/faq.html`~~ **Done**  
+5. ~~Run free-web AI prompts (ChatGPT / Claude / Perplexity / Gemini)~~ **Done** → [phase0-baselines.md](./phase0-baselines.md)  
+6. Optional: Copilot + Google AI Overview/Mode; Rich Results Test on FAQ/HowTo  
+7. Optional: logged-out Google UI pass to fill SERP AI Overview columns (still `unknown` from tooling)
 
 ## Exit into Phase 1
 
@@ -128,12 +133,12 @@ Sheet: [phase0-baselines.md](./phase0-baselines.md). Tooling snapshot **2026-12-
 | 404 not soft-200 | **Yes** |
 | www → apex 301 | **Yes** |
 | Preview noindex header | **Yes** |
-| Sitemap accepted in GSC/Bing | **No** (dashboard) |
-| GA4 events live | **No** (needs Measurement ID) |
-| SERP baseline dated | **Yes** |
-| AI baseline dated | **Partial** (proxy 0%; engines pending) |
+| Sitemap accepted in GSC/Bing | **Yes** (owner confirmed 2026-12-07) |
+| GA4 events live | **Yes** (owner confirmed 2026-12-07) |
+| SERP baseline dated | **Yes** (tooling; AI Overview cols optional) |
+| AI baseline dated | **Yes** (ChatGPT, Claude, Perplexity, Gemini free web + Gemini API) |
 
-**Crawl/host Phase 0 is closed via CLI.** Measurement (GA4) and webmaster verification remain before calling the full Phase 0 gate closed.
+**Phase 0 gate: closed** on crawl/host + measurement + webmaster + free-web AI baselines. Optional Copilot / AI Overview and Rich Results Test can trail into Phase 1.
 
 ---
 
@@ -141,7 +146,7 @@ Sheet: [phase0-baselines.md](./phase0-baselines.md). Tooling snapshot **2026-12-
 
 ### Verdict
 
-Code + deploy are in good shape. Crawl/host go/no-go items that blocked the earlier assessment are **fixed and verified live**. What remains is account work Google/Bing/GA4 do not expose to the current Wrangler token (and retired sitemap ping URLs).
+Phase 0 is **complete** for the locked exit bar: crawl/host CLI-pass, GA4 live (owner), GSC + Bing verified with sitemap (owner), SERP + free-web AI baselines filed. Optional Copilot / Google AI Overview and Rich Results Test are non-blocking.
 
 ### Scorecard (updated)
 
@@ -149,10 +154,10 @@ Code + deploy are in good shape. Crawl/host go/no-go items that blocked the earl
 |------|-------|-------|
 | Plan fidelity (code) | High | Discovery, schema, GA hooks, middleware, docs |
 | Live crawl/host | High | robots/sitemap/404/www/preview all CLI-pass |
-| Measurement | Low until GA ID | Events wired but inactive |
-| Webmaster indexing | Pending | GSC/Bing human |
-| AI citation baseline | Partial | Proxy 0%; engines not interactive |
-| Ship risk | Low | Safe to leave deployed while finishing accounts |
+| Measurement | High | `G-PHHFNQ127G` + events owner-confirmed |
+| Webmaster indexing | High | GSC + Bing verified; sitemap submitted; URL Inspection done |
+| AI citation baseline | High | Free-web ChatGPT/Claude/Perplexity/Gemini + Gemini API dated |
+| Ship risk | Low | Ready for Phase 1 ranking work |
 
 ### What improved since pre-deploy assessment
 
@@ -164,11 +169,10 @@ Code + deploy are in good shape. Crawl/host go/no-go items that blocked the earl
 
 ### Remaining nits (non-blocking)
 
-- GA ID still empty on all HTML pages (fragile multi-file pattern when you set it)  
-- HowTo JSON-LD uses `HowToSection` inside `step` (validate in Rich Results Test)  
+- HowTo JSON-LD uses `HowToSection` inside `step` (optional Rich Results Test)  
 - Legal pages omit `og:image:width/height`  
-- Uncommitted local git dirty tree at deploy time (Wrangler warned; deploy still succeeded)  
-- Cloudflare MCP `page.read` not granted for project API introspection (not required; curl was enough)  
+- SERP AI Overview columns still `unknown` without a logged-out Google UI pass  
+- Optional Copilot / Google AI Overview baselines not filed  
 
 ### CLI commands used
 

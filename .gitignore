@@ -3,6 +3,8 @@
 *.mp4
 *.webm
 .dev.vars
+.env
+scripts/ai-baseline.env
 node_modules/
 .wrangler/
 spike-api-results.json

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Baseline</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header>
+    <h1>AI Baseline</h1>
+    <p class="sub">Open a free AI chat, stay logged in, click Start. Opens a fresh chat for each of the 20 prompts, captures unique answers, downloads JSON.</p>
+  </header>
+
+  <section>
+    <p id="tabStatus" class="status">Looking for an AI tab…</p>
+    <div class="actions">
+      <button type="button" id="startBtn" class="btn primary">Start</button>
+      <button type="button" id="stopBtn" class="btn" disabled>Stop</button>
+    </div>
+    <p id="status" class="status">Idle.</p>
+    <progress id="progress" max="20" value="0"></progress>
+    <pre id="log" class="box">Ready.</pre>
+    <div class="actions">
+      <button type="button" id="downloadBtn" class="btn" disabled>Download JSON</button>
+    </div>
+  </section>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>
