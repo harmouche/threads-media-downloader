@@ -56,11 +56,11 @@ Videos save as MP4; images as JPEG.
 | Path | Purpose |
 |------|---------|
 | `/` | Paste → resolve → download |
-| `/how-to.html` | Desktop + mobile steps |
-| `/faq.html` | Common questions |
-| `/terms.html` | Terms of use |
-| `/privacy.html` | Privacy policy |
-| `/disclaimer.html` | Meta non-affiliation |
+| `/how-to` | Desktop + mobile steps |
+| `/faq` | Common questions |
+| `/terms` | Terms of use |
+| `/privacy` | Privacy policy |
+| `/disclaimer` | Meta non-affiliation |
 
 ## Privacy
 

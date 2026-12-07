@@ -188,6 +188,11 @@ img { max-width: 100%; display: block; }
   font: inherit;
   font-weight: 700;
   cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
   transition: transform 0.15s ease, background 0.15s ease, opacity 0.15s ease;
 }
 
@@ -343,6 +348,55 @@ img { max-width: 100%; display: block; }
 .prose p, .prose li { color: var(--muted); font-size: 0.95rem; }
 .prose ol, .prose ul { padding-left: 1.2rem; }
 .prose li + li { margin-top: 0.35rem; }
+
+.prose a { color: var(--accent); }
+
+.prose figure {
+  margin: 1.15rem 0 0;
+}
+
+.prose figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.prose figcaption {
+  margin-top: 0.45rem;
+  color: var(--faint);
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.seo-blocks {
+  margin-top: 1.25rem;
+}
+
+.updated-line {
+  margin-top: 1.25rem;
+  color: var(--faint);
+  font-size: 0.8rem;
+}
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin: 1.25rem 0 0;
+  align-items: center;
+}
+
+.cta-row .btn-primary {
+  width: auto;
+  margin-top: 0;
+}
+
+.shell > .cta-row {
+  margin-top: 1.25rem;
+}
 
 .faq details {
   border: 1px solid var(--line);

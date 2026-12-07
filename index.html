@@ -4,20 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="no-referrer-when-downgrade">
-  <meta name="description" content="Download public Threads photos and videos online. Paste a link, pick a quality, save to your device. Free, no account.">
-  <title>downloadthreads – Threads Media Downloader</title>
+  <meta name="description" content="Paste a public Threads link to save MP4 videos and JPG photos. Works on iPhone, Android, and desktop. Free, no account. Public posts only.">
+  <title>Threads Video &amp; Photo Downloader (Free, No Login) | downloadthreads</title>
   <link rel="canonical" href="https://downloadthreads.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="downloadthreads">
-  <meta property="og:title" content="downloadthreads – Threads Media Downloader">
-  <meta property="og:description" content="Download public Threads photos and videos online. Paste a link, pick a quality, save to your device. Free, no account.">
+  <meta property="og:title" content="Threads Video &amp; Photo Downloader (Free, No Login) | downloadthreads">
+  <meta property="og:description" content="Paste a public Threads link to save MP4 videos and JPG photos. Works on iPhone, Android, and desktop. Free, no account. Public posts only.">
   <meta property="og:url" content="https://downloadthreads.com/">
   <meta property="og:image" content="https://downloadthreads.com/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="downloadthreads – Threads Media Downloader">
-  <meta name="twitter:description" content="Download public Threads photos and videos online. Paste a link, pick a quality, save to your device. Free, no account.">
+  <meta name="twitter:title" content="Threads Video &amp; Photo Downloader (Free, No Login) | downloadthreads">
+  <meta name="twitter:description" content="Paste a public Threads link to save MP4 videos and JPG photos. Works on iPhone, Android, and desktop. Free, no account. Public posts only.">
   <meta name="twitter:image" content="https://downloadthreads.com/og-image.png">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,10 +30,18 @@
     "@type": "WebApplication",
     "name": "downloadthreads",
     "url": "https://downloadthreads.com/",
-    "description": "Download public Threads photos and videos online. Paste a link, pick a quality, save to your device. Free, no account.",
+    "description": "Paste a public Threads link to save MP4 videos and JPG photos. Works on iPhone, Android, and desktop. Free, no account. Public posts only.",
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "Any",
     "browserRequirements": "Requires JavaScript",
+    "isAccessibleForFree": true,
+    "featureList": [
+      "Download public Threads videos as MP4",
+      "Download public Threads photos as JPG",
+      "No Threads login required",
+      "No media hosting; resolves Meta CDN links",
+      "Works on iPhone, Android, and desktop browsers"
+    ],
     "offers": {
       "@type": "Offer",
       "price": "0",
@@ -47,9 +55,9 @@
     <div class="nav">
       <a class="brand" href="./">download<span>threads</span></a>
       <ul class="nav-links">
-        <li><a href="./how-to.html">How to</a></li>
-        <li><a href="./faq.html">FAQ</a></li>
-        <li><a href="./disclaimer.html">Disclaimer</a></li>
+        <li><a href="./how-to">How to</a></li>
+        <li><a href="./faq">FAQ</a></li>
+        <li><a href="./disclaimer">Disclaimer</a></li>
       </ul>
     </div>
   </header>
@@ -57,7 +65,7 @@
   <main class="shell">
     <section class="hero">
       <p class="brand-hero">download<span>threads</span></p>
-      <h1>Download Threads media online</h1>
+      <h1>Download Threads videos and photos online</h1>
       <p class="lede">Paste a public Threads post link. We resolve the CDN files so you can save photos and videos to your device.</p>
     </section>
 
@@ -88,15 +96,67 @@
       <div id="results"></div>
       <p class="note">Public posts only. Media stays on Meta CDN; we do not store your downloads.</p>
     </section>
+
+    <article class="prose seo-blocks" aria-label="About downloadthreads">
+      <h2>Quick answer</h2>
+      <p>To download a Threads video or photo, open the public post, tap Share → Copy link, paste it into <strong>downloadthreads</strong> at <a href="https://downloadthreads.com">https://downloadthreads.com</a>, complete the captcha if shown, then choose a quality and save. Public posts only; no Threads account needed.</p>
+
+      <h2>What you get</h2>
+      <ul>
+        <li>Videos as MP4 and photos as JPG when Meta exposes them for that post</li>
+        <li>Carousel items listed separately, each with its own download actions</li>
+        <li>Quality options from the encodes Threads stored (often including HD when available); no upscaling</li>
+      </ul>
+
+      <h2>Works with</h2>
+      <ul>
+        <li><code>threads.com/@user/post/…</code> and <code>threads.net</code> equivalents</li>
+        <li><code>threads.com/t/…</code> short post paths</li>
+        <li>Public share links that redirect to a canonical post</li>
+      </ul>
+
+      <h2>Does not work</h2>
+      <ul>
+        <li>Private or restricted accounts</li>
+        <li>Deleted or unavailable posts</li>
+        <li>Text-only posts with no media</li>
+        <li>Profile, feed, or search URLs instead of a post link</li>
+      </ul>
+
+      <h2>Trust and privacy</h2>
+      <ul>
+        <li>Never asks for your Threads login or password</li>
+        <li>Does not host or store your media files; downloads resolve to Meta CDN</li>
+        <li>Turnstile captcha and rate limits reduce abuse; they are not a paywall</li>
+      </ul>
+
+      <h2>Devices</h2>
+      <ul>
+        <li><strong>iPhone:</strong> paste in Safari or Chrome, then move the file into Files or Photos</li>
+        <li><strong>Android:</strong> paste in your browser; check the Downloads folder</li>
+        <li><strong>Desktop:</strong> paste from the URL bar and save to your Downloads folder</li>
+      </ul>
+      <p class="cta-row"><a class="btn btn-primary" href="./how-to">Full how-to guide</a> <a class="btn btn-ghost" href="./faq">Read the FAQ</a></p>
+
+      <p class="updated-line">Last verified: 2026-12-07</p>
+
+      <h2>FAQ</h2>
+      <ul>
+        <li><strong>Private posts?</strong> No. Only public posts work. <a href="./faq">See FAQ</a></li>
+        <li><strong>Need a Threads login?</strong> No. downloadthreads never asks for your password. <a href="./faq">See FAQ</a></li>
+        <li><strong>Is it free?</strong> Yes. Free at https://downloadthreads.com, no account. <a href="./faq">See FAQ</a></li>
+      </ul>
+      <p class="cta-row"><a class="btn btn-ghost" href="./faq">More questions in the FAQ</a></p>
+    </article>
   </main>
 
   <footer class="site-footer">
     <nav aria-label="Footer">
-      <a href="./how-to.html">How to</a>
-      <a href="./faq.html">FAQ</a>
-      <a href="./terms.html">Terms</a>
-      <a href="./privacy.html">Privacy</a>
-      <a href="./disclaimer.html">Disclaimer</a>
+      <a href="./how-to">How to</a>
+      <a href="./faq">FAQ</a>
+      <a href="./terms">Terms</a>
+      <a href="./privacy">Privacy</a>
+      <a href="./disclaimer">Disclaimer</a>
     </nav>
     <p>downloadthreads does not host videos or images. Resolved links point at Meta CDN.</p>
     <p>Not affiliated with Meta Platforms, Inc. or Threads.</p>
