@@ -27,26 +27,56 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "downloadthreads",
-    "url": "https://downloadthreads.com/",
-    "description": "Paste a public Threads link to save MP4 videos and JPG photos. Works on iPhone, Android, and desktop. Free, no account. Public posts only.",
-    "applicationCategory": "MultimediaApplication",
-    "operatingSystem": "Any",
-    "browserRequirements": "Requires JavaScript",
-    "isAccessibleForFree": true,
-    "featureList": [
-      "Download public Threads videos as MP4",
-      "Download public Threads photos as JPG",
-      "No Threads login required",
-      "No media hosting; resolves Meta CDN links",
-      "Works on iPhone, Android, and desktop browsers"
-    ],
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    }
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://downloadthreads.com/#organization",
+        "name": "downloadthreads",
+        "url": "https://downloadthreads.com/",
+        "logo": "https://downloadthreads.com/og-image.png",
+        "description": "Free Threads video and photo downloader. Public posts only. No login."
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://downloadthreads.com/#website",
+        "name": "downloadthreads",
+        "url": "https://downloadthreads.com/",
+        "description": "Paste a public Threads link to save MP4 videos and JPG photos. Free, no account.",
+        "publisher": {
+          "@id": "https://downloadthreads.com/#organization"
+        },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://downloadthreads.com/#app",
+        "name": "downloadthreads",
+        "url": "https://downloadthreads.com/",
+        "description": "Paste a public Threads link to save MP4 videos and JPG photos. Works on iPhone, Android, and desktop. Free, no account. Public posts only.",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "isAccessibleForFree": true,
+        "featureList": [
+          "Download public Threads videos as MP4",
+          "Download public Threads photos as JPG",
+          "No Threads login required",
+          "No media hosting; resolves Meta CDN links",
+          "Works on iPhone, Android, and desktop browsers"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@id": "https://downloadthreads.com/#organization"
+        },
+        "isPartOf": {
+          "@id": "https://downloadthreads.com/#website"
+        }
+      }
+    ]
   }
   </script>
 </head>

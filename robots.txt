@@ -5,3 +5,7 @@ Disallow: /api/
 Disallow: /spike-api.html
 
 Sitemap: https://downloadthreads.com/sitemap.xml
+
+# Optional assistant index (not used by Google Search ranking):
+# https://downloadthreads.com/llms.txt
+# https://downloadthreads.com/llms-full.txt
