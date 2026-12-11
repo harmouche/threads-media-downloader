@@ -87,3 +87,10 @@ Vendored copy lives at `lib/threads-downloader.esm.js`.
 - `spike-api.html` — API ship gate
 - `BASELINE.md` — test matrix and gate results
 - `docs/rea-fdown-findings.md` — fdown.net public flow notes
+
+## SEO / growth phases
+
+- `docs/PHASE0.md` … `docs/PHASE2.md` — crawl, money pages, Wave A guides
+- `docs/PHASE3.md` — earned media (start here for Phase 3)
+- `docs/phase3-owner-ops.md` — Wave B/C/remeasure owner runbook
+- `docs/phase3-targets.md` — frozen outreach CRM

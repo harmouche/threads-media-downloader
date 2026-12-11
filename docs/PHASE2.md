@@ -1,6 +1,6 @@
 # downloadthreads Phase 2 — 2026-12-07
 
-Topical content cluster (Wave A). Earned media stays Phase 3. Prompt 18 and head SERP top 3 are soft only.
+Topical content cluster (Wave A). Earned media is [PHASE3.md](./PHASE3.md) (owner ops: [phase3-owner-ops.md](./phase3-owner-ops.md)). Prompt 18 and head SERP top 3 are soft only in Phase 2; hard/soft Phase 3 exits live in PHASE3.
 
 ## Locked decisions
 
@@ -135,3 +135,4 @@ rg 'href="./safety"' index.html
 | how-to Last verified | Added 2026-12-07 |
 | Denylist phrasing | Softened on about/photos/video (negation without capability-keyword bait) |
 | Docs redeploy | Follow-up deploy after gap-close |
+| Phase 3 handoff | [PHASE3.md](./PHASE3.md) shipped 2026-12-08; `/about` + `/safety` Indexed 2026-12-08 -> Phase 3 go/no-go **YES** |

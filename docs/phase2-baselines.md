@@ -36,8 +36,8 @@ Ship date reference: **2026-12-07**. Soft AI/SERP fill **7–14 days** after Wav
 
 | URL | Indexed? (Y/N/Pending) | Date | Notes |
 |-----|------------------------|------|-------|
-| https://downloadthreads.com/about | Pending | 2026-12-07 | Request indexing submitted in GSC (owner). Re-check later for Indexed Y/N |
-| https://downloadthreads.com/safety | Pending | 2026-12-07 | Request indexing submitted in GSC (owner). Re-check later for Indexed Y/N |
+| https://downloadthreads.com/about | Y | 2026-12-08 | GSC URL Inspection: URL is on Google (Page is indexed; HTTPS + Breadcrumbs valid) |
+| https://downloadthreads.com/safety | Y | 2026-12-08 | GSC URL Inspection: URL is on Google (Page is indexed; HTTPS + Breadcrumbs valid) |
 | https://downloadthreads.com/iphone | Pending | 2026-12-07 | Request indexing submitted in GSC (owner). Re-check later for Indexed Y/N |
 | https://downloadthreads.com/android | Pending | 2026-12-07 | Request indexing submitted in GSC (owner). Re-check later for Indexed Y/N |
 | https://downloadthreads.com/photos | Pending | 2026-12-07 | Request indexing submitted in GSC (owner). Re-check later for Indexed Y/N |
