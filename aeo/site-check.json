@@ -1,0 +1,199 @@
+{
+  "domain": "downloadthreads.com",
+  "homepage": {
+    "status": 200,
+    "final_url": "https://downloadthreads.com/",
+    "raw_html_text_chars": 2272,
+    "schema_types": [
+      "Offer",
+      "Organization",
+      "WebApplication",
+      "WebSite"
+    ],
+    "canonical": "https://downloadthreads.com/"
+  },
+  "robots_txt": {
+    "status": 200,
+    "paths_checked": [
+      "/",
+      "/blog/",
+      "/docs/"
+    ],
+    "blocked_paths": {}
+  },
+  "crawler_fetch": {
+    "OAI-SearchBot": {
+      "status": 200,
+      "challenged": false
+    },
+    "ChatGPT-User": {
+      "status": 200,
+      "challenged": false
+    },
+    "GPTBot": {
+      "status": 200,
+      "challenged": false
+    },
+    "PerplexityBot": {
+      "status": 200,
+      "challenged": false
+    },
+    "Perplexity-User": {
+      "status": 200,
+      "challenged": false
+    },
+    "ClaudeBot": {
+      "status": 200,
+      "challenged": false
+    },
+    "Claude-User": {
+      "status": 200,
+      "challenged": false
+    },
+    "Googlebot": {
+      "status": 200,
+      "challenged": false
+    },
+    "Bingbot": {
+      "status": 200,
+      "challenged": false
+    },
+    "Meta-ExternalAgent": {
+      "status": 200,
+      "challenged": false
+    },
+    "Amazonbot": {
+      "status": 200,
+      "challenged": false
+    },
+    "DuckAssistBot": {
+      "status": 200,
+      "challenged": false
+    },
+    "MistralAI-User": {
+      "status": 200,
+      "challenged": false
+    }
+  },
+  "crawler_fetch_caveat": "The CDN test sends each crawler's user agent from your own IP address. Cloudflare and other CDNs verify real bots by their IP addresses, so this can be wrong both ways: a CDN may block the fake bot while letting the real one in (common for Googlebot and Bingbot), or let the fake one in while blocking the real one. Confirm a block in the CDN's bot settings or server logs before fixing it.",
+  "llms_txt": {
+    "status": 200,
+    "present": true,
+    "lines": 40
+  },
+  "pricing_page": {
+    "url": "https://downloadthreads.com/",
+    "status": 200,
+    "raw_html_text_chars": 2272,
+    "prices_in_raw_html": []
+  },
+  "sitemap": {
+    "sitemaps_found": [
+      "https://downloadthreads.com/sitemap.xml"
+    ],
+    "fetch_errors": [],
+    "urls_counted": 13,
+    "urls_with_lastmod": 10,
+    "newest_lastmod": "2026-12-07",
+    "distinct_lastmod_dates": 1,
+    "note": ""
+  },
+  "subdomain_robots_txt": {},
+  "crawl": [
+    {
+      "url": "https://downloadthreads.com/",
+      "status": 200,
+      "text_chars": 2272,
+      "canonical": "https://downloadthreads.com/",
+      "noindex": false
+    },
+    {
+      "url": "https://downloadthreads.com/how-to",
+      "status": 200,
+      "text_chars": 2788,
+      "canonical": "https://downloadthreads.com/how-to",
+      "noindex": false
+    },
+    {
+      "url": "https://downloadthreads.com/faq",
+      "status": 200,
+      "text_chars": 3537,
+      "canonical": "https://downloadthreads.com/faq",
+      "noindex": false
+    },
+    {
+      "url": "https://downloadthreads.com/video",
+      "status": 200,
+      "text_chars": 1405,
+      "canonical": "https://downloadthreads.com/video",
+      "noindex": false
+    },
+    {
+      "url": "https://downloadthreads.com/safety",
+      "status": 200,
+      "text_chars": 1763,
+      "canonical": "https://downloadthreads.com/safety",
+      "noindex": false
+    },
+    {
+      "url": "https://downloadthreads.com/iphone",
+      "status": 200,
+      "text_chars": 1587,
+      "canonical": "https://downloadthreads.com/iphone",
+      "noindex": false
+    },
+    {
+      "url": "https://downloadthreads.com/photos",
+      "status": 200,
+      "text_chars": 1336,
+      "canonical": "https://downloadthreads.com/photos",
+      "noindex": false
+    },
+    {
+      "url": "https://downloadthreads.com/android",
+      "status": 200,
+      "text_chars": 1583,
+      "canonical": "https://downloadthreads.com/android",
+      "noindex": false
+    },
+    {
+      "url": "https://downloadthreads.com/disclaimer",
+      "status": 200,
+      "text_chars": 771,
+      "canonical": "https://downloadthreads.com/disclaimer",
+      "noindex": false
+    },
+    {
+      "url": "https://downloadthreads.com/troubleshooting",
+      "status": 200,
+      "text_chars": 1962,
+      "canonical": "https://downloadthreads.com/troubleshooting",
+      "noindex": false
+    },
+    {
+      "url": "https://downloadthreads.com/about",
+      "status": 200,
+      "text_chars": 1616,
+      "canonical": "https://downloadthreads.com/about",
+      "noindex": false
+    },
+    {
+      "url": "https://downloadthreads.com/terms",
+      "status": 200,
+      "text_chars": 1183,
+      "canonical": "https://downloadthreads.com/terms",
+      "noindex": false
+    },
+    {
+      "url": "https://downloadthreads.com/privacy",
+      "status": 200,
+      "text_chars": 1558,
+      "canonical": "https://downloadthreads.com/privacy",
+      "noindex": false
+    }
+  ],
+  "problems": [
+    "No prices found in the raw HTML of /. If the page shows prices, they're in images or JavaScript, so AI can't quote them."
+  ],
+  "could_not_fetch": []
+}

@@ -1,0 +1,29 @@
+{
+  "brand": "downloadthreads",
+  "domain": "downloadthreads.com",
+  "aliases": ["downloadthreads.com"],
+  "not_confused_with": [],
+  "competitors": {
+    "dlthreads": {
+      "domain": "dlthreads.com",
+      "aliases": ["dlthreads.com"]
+    },
+    "threadsdownloads": {
+      "domain": "threadsdownloads.com",
+      "aliases": ["threadsdownloads.com", "Threads Download"]
+    },
+    "tapdl": {
+      "domain": "tapdl.com",
+      "aliases": ["tapdl.com"]
+    },
+    "threadster": { "domain": "", "aliases": [] },
+    "threaddown": { "domain": "", "aliases": [] },
+    "savethreads": { "domain": "", "aliases": [] },
+    "easydown": { "domain": "", "aliases": [] },
+    "snapvn": { "domain": "", "aliases": [] },
+    "threadsave": { "domain": "", "aliases": [] },
+    "videocatch": { "domain": "", "aliases": [] },
+    "savethread": { "domain": "", "aliases": [] },
+    "threadsdownloader": { "domain": "", "aliases": [] }
+  }
+}

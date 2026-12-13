@@ -1,0 +1,192 @@
+{
+  "fetched": "2026-12-13",
+  "columns": [
+    ["price", "Price"],
+    ["threads_login", "Threads login"],
+    ["app", "App install"],
+    ["formats", "Formats claimed"],
+    ["public_only", "Public posts only"],
+    ["zip_carousel", "Zip of a carousel"],
+    ["audio_only", "Audio-only file"],
+    ["hosts_media", "Hosts the media"],
+    ["captcha", "Captcha"]
+  ],
+  "tools": {
+    "downloadthreads": {
+      "name": "downloadthreads",
+      "domain": "downloadthreads.com",
+      "price": "Free",
+      "threads_login": "No Threads login",
+      "app": "No app",
+      "formats": "MP4 video, JPG photos, GIF-style clips as MP4",
+      "public_only": "Public posts only",
+      "zip_carousel": "No",
+      "audio_only": "No",
+      "hosts_media": "No. Downloads resolve to the Meta CDN",
+      "captcha": "When the site shows one"
+    },
+    "dlthreads": {
+      "name": "dlthreads",
+      "domain": "dlthreads.com",
+      "price": "Unknown. Homepage did not state a price or the word free",
+      "threads_login": "No account. Homepage says there is no password field. Private or deleted posts are described as not reachable without your login",
+      "app": "No app, as stated on the homepage",
+      "formats": "Homepage claims MP4 for video, JPG for photos, and a zip of carousel slides",
+      "public_only": "Homepage says to paste a public Threads post. Private or deleted posts are not reachable",
+      "zip_carousel": "Yes. Homepage says carousel slides are saved separately plus a zip",
+      "audio_only": "Unknown. Not stated on the homepage",
+      "hosts_media": "Unknown. Not stated on the homepage",
+      "captcha": "Unknown. Not stated on the homepage"
+    },
+    "threadsdownloads": {
+      "name": "threadsdownloads",
+      "domain": "threadsdownloads.com",
+      "price": "Free. Homepage says Free and 100% Free forever",
+      "threads_login": "No account and no signup. Homepage says private accounts and posts that need a login are not supported",
+      "app": "No app, as stated on the homepage",
+      "formats": "Homepage claims MP4, JPG, and a ZIP of a carousel",
+      "public_only": "Homepage says to paste a public post link",
+      "zip_carousel": "Yes. Homepage says Download All as ZIP for carousels",
+      "audio_only": "Unknown as a separate download. Homepage says the MP4 includes the audio track Threads serves",
+      "hosts_media": "Homepage says they do not store downloads and files come from Threads servers",
+      "captcha": "Unknown. Not stated on the homepage"
+    }
+  },
+  "pages": [
+    {
+      "path": "/best-free-threads-video-downloaders-2026",
+      "kind": "compare",
+      "title": "Best free Threads video downloaders (2026)",
+      "description": "Fact table of Threads video downloaders for 2026, written by downloadthreads. Same columns for each tool. Not a ranking.",
+      "tools": ["dlthreads", "threadsdownloads", "downloadthreads"],
+      "paragraphs": [
+        "This page lists Threads download tools with the same facts for each one. It is written by downloadthreads, and the row order is not a ranking.",
+        "downloadthreads is free, works in the browser, and only saves public posts. Its limits are in the table: no Threads login, no zip of a carousel, no audio-only file, no hosting, and a captcha when one is shown."
+      ],
+      "links": [
+        ["./how-to", "How to download"],
+        ["./faq", "FAQ"]
+      ]
+    },
+    {
+      "path": "/dlthreads-alternatives",
+      "kind": "compare",
+      "title": "dlthreads alternatives",
+      "description": "Alternatives to dlthreads.com with the same fact columns. Written by downloadthreads. Not a ranking.",
+      "tools": ["dlthreads", "threadsdownloads", "downloadthreads"],
+      "paragraphs": [
+        "This page is an alternatives list for dlthreads.com, written by downloadthreads. It is not a ranking, and downloadthreads is not placed first.",
+        "downloadthreads is free for public posts only, with no Threads login, no carousel zip, no audio-only download, no hosting, and a captcha when shown. Other cells are only what each public homepage said on 2026-12-13."
+      ],
+      "links": [
+        ["./best-free-threads-video-downloaders-2026", "Full fact table"],
+        ["./downloadthreads-vs-dlthreads", "downloadthreads vs dlthreads"]
+      ]
+    },
+    {
+      "path": "/threadsdownloads-alternatives",
+      "kind": "compare",
+      "title": "threadsdownloads alternatives",
+      "description": "Alternatives to threadsdownloads.com with the same fact columns. Written by downloadthreads. Not a ranking.",
+      "tools": ["threadsdownloads", "dlthreads", "downloadthreads"],
+      "paragraphs": [
+        "This page is an alternatives list for threadsdownloads.com, written by downloadthreads. It is not a ranking, and downloadthreads is not placed first.",
+        "downloadthreads is free for public posts only, with no Threads login, no carousel zip, no audio-only download, no hosting, and a captcha when shown. Other cells are only what each public homepage said on 2026-12-13."
+      ],
+      "links": [
+        ["./best-free-threads-video-downloaders-2026", "Full fact table"],
+        ["./downloadthreads-vs-threadsdownloads", "downloadthreads vs threadsdownloads"]
+      ]
+    },
+    {
+      "path": "/downloadthreads-vs-dlthreads",
+      "kind": "compare",
+      "title": "downloadthreads vs dlthreads",
+      "description": "downloadthreads vs dlthreads.com on the same facts. Written by downloadthreads. No winner is declared.",
+      "tools": ["dlthreads", "downloadthreads"],
+      "paragraphs": [
+        "downloadthreads and dlthreads.com are separate sites. This comparison is written by downloadthreads and does not declare a winner.",
+        "downloadthreads is free, asks for no Threads login, and only works on public posts. It does not zip a carousel, does not offer an audio-only file, does not host the media, and shows a captcha when one is required. dlthreads cells are only what that homepage showed on 2026-12-13."
+      ],
+      "links": [
+        ["./dlthreads-alternatives", "dlthreads alternatives"],
+        ["./how-to", "How to download"]
+      ]
+    },
+    {
+      "path": "/downloadthreads-vs-threadsdownloads",
+      "kind": "compare",
+      "title": "downloadthreads vs threadsdownloads",
+      "description": "downloadthreads vs threadsdownloads.com on the same facts. Written by downloadthreads. No winner is declared.",
+      "tools": ["threadsdownloads", "downloadthreads"],
+      "paragraphs": [
+        "downloadthreads and threadsdownloads.com are separate sites. This comparison is written by downloadthreads and does not declare a winner.",
+        "downloadthreads is free, asks for no Threads login, and only works on public posts. It does not zip a carousel, does not offer an audio-only file, does not host the media, and shows a captcha when one is required. threadsdownloads cells are only what that homepage showed on 2026-12-13."
+      ],
+      "links": [
+        ["./threadsdownloads-alternatives", "threadsdownloads alternatives"],
+        ["./how-to", "How to download"]
+      ]
+    },
+    {
+      "path": "/how-do-i-download-a-threads-video-on-iphone-to-my-camera-roll",
+      "kind": "question",
+      "title": "How do I download a Threads video on iPhone to my camera roll?",
+      "description": "Paste a public Threads link on downloadthreads.com, save the MP4, then move it into Photos. No app and no Threads login.",
+      "tools": [],
+      "paragraphs": [
+        "Paste the public post link on downloadthreads.com in Safari or Chrome, download the MP4, then save that file into Photos so it shows in the camera roll.",
+        "downloadthreads is free, does not ask for a Threads login, and only works on public posts: no zip of a carousel, no audio-only file, no hosting, and a captcha when the site shows one."
+      ],
+      "links": [
+        ["./iphone", "iPhone guide"],
+        ["./", "Open downloadthreads"]
+      ]
+    },
+    {
+      "path": "/how-do-i-save-a-threads-carousel-as-photos",
+      "kind": "question",
+      "title": "How do I save a Threads carousel as photos?",
+      "description": "downloadthreads saves each public carousel photo as its own JPG. It does not zip the whole carousel.",
+      "tools": [],
+      "paragraphs": [
+        "Paste the public carousel link on downloadthreads.com and download each photo as its own JPG.",
+        "downloadthreads is free and does not ask for a Threads login. It does not zip the whole carousel, does not offer an audio-only file, does not host the files, only works on public posts, and shows a captcha when one is required."
+      ],
+      "links": [
+        ["./photos", "Photos guide"],
+        ["./", "Open downloadthreads"]
+      ]
+    },
+    {
+      "path": "/can-i-download-a-threads-video-as-mp4-without-an-app",
+      "kind": "question",
+      "title": "Can I download a Threads video as MP4 without an app?",
+      "description": "Yes. downloadthreads saves a public Threads video as MP4 in the browser, with no app and no Threads login.",
+      "tools": [],
+      "paragraphs": [
+        "Yes. Paste the public post link on downloadthreads.com in the browser and save the video as an MP4, with no app install and no Threads login.",
+        "It is free and limited to public posts. There is no zip of a carousel, no audio-only file, no hosting, and a captcha when the site shows one."
+      ],
+      "links": [
+        ["./video", "Video guide"],
+        ["./", "Open downloadthreads"]
+      ]
+    },
+    {
+      "path": "/is-there-a-free-threads-downloader-with-no-login",
+      "kind": "question",
+      "title": "Is there a free Threads downloader with no login?",
+      "description": "downloadthreads.com is free and does not ask for a Threads login. Public posts only.",
+      "tools": [],
+      "paragraphs": [
+        "downloadthreads.com is free and does not ask you to log in to Threads or to create an account on downloadthreads.",
+        "It only works on public posts. It does not zip a carousel, does not offer an audio-only file, does not host the media, and shows a captcha when one is required."
+      ],
+      "links": [
+        ["./faq", "FAQ"],
+        ["./safety", "Safety"]
+      ]
+    }
+  ]
+}

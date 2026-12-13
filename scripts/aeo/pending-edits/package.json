@@ -1,0 +1,20 @@
+{
+  "name": "downloadthreads",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler pages dev .",
+    "deploy": "wrangler pages deploy . --project-name=downloadthreads --branch=main",
+    "gate": "node scripts/spike-gate.mjs",
+    "baseline:ai": "node scripts/ai-baseline.mjs",
+    "aeo:weekly": "bash scripts/aeo/run.sh",
+    "aeo:generate": "node scripts/aeo/generate-pages.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "fsevents@2.3.3": true,
+    "workerd@1.20261208.1": true
+  }
+}
