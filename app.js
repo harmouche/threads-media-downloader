@@ -1,4 +1,5 @@
 import {
+  classifyThreadsUrl,
   downloadVariant,
   resolvePostViaApi,
   saveBlob,
@@ -19,10 +20,111 @@ async function loadAppConfig() {
   siteKey = cfg.turnstileSiteKey || window.TURNSTILE_SITE_KEY || '';
 }
 
+const MISS = {
+  empty: {
+    title: 'Paste a Threads post link',
+    body: 'The box is empty. Copy a post link from Threads and try again.',
+  },
+  not_threads: {
+    title: 'That is not a Threads link',
+    body: 'In the Threads app, open the post, tap Share, then Copy link.',
+    actions: [{ href: './how-to', label: 'How to copy a link' }],
+  },
+  profile: {
+    title: 'That is a profile or feed, not a post',
+    body: 'Open one post, tap Share, then Copy link, and paste that here.',
+  },
+  private: {
+    title: 'This post is private',
+    body: 'The account restricted this post. That is not something you did wrong. Try another public post.',
+    retry: true,
+  },
+  deleted: {
+    title: 'This post is gone',
+    body: 'Threads no longer has this post. Try a different one.',
+    retry: true,
+  },
+  no_media: {
+    title: 'This post has no photo or video',
+    body: 'Text-only posts have nothing to save. Pick a post that has a photo or video.',
+    retry: true,
+  },
+  share_unresolved: {
+    title: 'That share link will not open',
+    body: 'Open it in Threads, then tap Share and Copy link on the post itself.',
+  },
+  captcha: {
+    title: 'Finish the check first',
+    body: 'Complete the captcha below, then press Download again on the same link.',
+  },
+  rate_limit: {
+    title: 'Too many tries just now',
+    body: 'Wait a minute, then paste the same link and try again.',
+  },
+  resolve_failed: {
+    title: 'We could not read that post',
+    body: 'Try the same link again in a moment. If it keeps failing, open the post in Threads and copy the link again.',
+  },
+  load_failed: {
+    title: 'We could not open that post',
+    body: 'Check the link and try again in a moment.',
+  },
+  clipboard_https: {
+    title: 'Paste it yourself',
+    body: 'Clipboard paste needs HTTPS. Copy the link and paste it into the box.',
+  },
+  clipboard_denied: {
+    title: 'Paste it yourself',
+    body: 'The clipboard could not be read. Copy the link and paste it into the box.',
+  },
+};
+
+function clearMiss() {
+  const box = $('miss');
+  box.hidden = true;
+  $('missTitle').textContent = '';
+  $('missBody').textContent = '';
+  $('missActions').replaceChildren();
+}
+
+function focusLink() {
+  const input = $('postUrl');
+  input.focus();
+  input.select();
+}
+
+function showMiss(code) {
+  const copy = MISS[code] || MISS.load_failed;
+  $('missTitle').textContent = copy.title;
+  $('missBody').textContent = copy.body;
+  const actions = $('missActions');
+  actions.replaceChildren();
+  for (const action of copy.actions || []) {
+    const link = document.createElement('a');
+    link.className = 'miss-link';
+    link.href = action.href;
+    link.textContent = action.label;
+    actions.appendChild(link);
+  }
+  if (copy.retry) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'miss-link';
+    button.textContent = 'Try another link';
+    button.addEventListener('click', focusLink);
+    actions.appendChild(button);
+  }
+  $('miss').hidden = false;
+}
+
 function showError(msg) {
-  const el = $('error');
-  el.textContent = msg || '';
-  el.classList.toggle('on', Boolean(msg));
+  if (!msg) {
+    clearMiss();
+    return;
+  }
+  showMiss('load_failed');
+  $('missTitle').textContent = msg;
+  $('missBody').textContent = '';
 }
 
 function clearProgressTimers() {
@@ -86,7 +188,7 @@ async function onPasteClick() {
     return;
   }
   if (!window.isSecureContext || !navigator.clipboard?.readText) {
-    showError('Clipboard paste needs HTTPS. Paste manually instead.');
+    showMiss('clipboard_https');
     return;
   }
   try {
@@ -95,7 +197,7 @@ async function onPasteClick() {
     updatePasteButton();
     showError('');
   } catch {
-    showError('Could not read clipboard. Paste manually.');
+    showMiss('clipboard_denied');
   }
 }
 
@@ -216,13 +318,16 @@ async function startDownload(variant) {
 async function loadMedia() {
   if (busy) return;
   const url = $('postUrl').value.trim();
-  if (!url) {
-    showError('Enter a Threads post URL');
-    trackEvent('resolve_error', { reason: 'empty_url' });
+  const kind = classifyThreadsUrl(url);
+  if (kind !== 'post' && kind !== 'share') {
+    const reason = kind === 'empty' ? 'empty' : kind;
+    showMiss(reason);
+    $('postUrl').classList.toggle('invalid', kind !== 'empty');
+    trackEvent('resolve_error', { reason: kind === 'empty' ? 'empty_url' : kind });
     return;
   }
   if (siteKey && !captchaToken) {
-    showError('Complete the captcha first');
+    showMiss('captcha');
     trackEvent('resolve_error', { reason: 'captcha_required' });
     renderTurnstile();
     return;
@@ -242,7 +347,7 @@ async function loadMedia() {
     const videoCount = data.media.videos.length;
     const imageCount = data.media.images.length;
     if (!videoCount && !imageCount) {
-      showError('No media found in this post.');
+      showMiss('no_media');
       trackEvent('resolve_error', { reason: 'no_media' });
     } else {
       trackEvent('resolve_success', {
@@ -251,16 +356,21 @@ async function loadMedia() {
       });
     }
   } catch (e) {
-    const msg = e.message || 'Load failed';
-    showError(msg);
-    if (/invalid url|invalid_url/i.test(msg)) $('postUrl').classList.add('invalid');
-    let reason = 'load_failed';
-    if (/invalid url|invalid_url/i.test(msg)) reason = 'invalid_url';
-    else if (/private|restricted/i.test(msg)) reason = 'private_or_restricted';
-    else if (/deleted|not found|404/i.test(msg)) reason = 'not_found';
-    else if (/rate|limit/i.test(msg)) reason = 'rate_limited';
-    else if (/captcha/i.test(msg)) reason = 'captcha';
-    trackEvent('resolve_error', { reason });
+    const code = e.code || 'load_failed';
+    const pasted = classifyThreadsUrl($('postUrl').value);
+    const panel =
+      code === 'invalid_url' || code === 'empty_url'
+        ? pasted === 'profile'
+          ? 'profile'
+          : pasted === 'empty'
+            ? 'empty'
+            : 'not_threads'
+        : code;
+    showMiss(panel);
+    if (code === 'not_threads' || code === 'profile' || code === 'invalid_url') {
+      $('postUrl').classList.add('invalid');
+    }
+    trackEvent('resolve_error', { reason: code });
   } finally {
     setLoading(false);
     busy = false;

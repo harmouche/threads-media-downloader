@@ -19,11 +19,12 @@ import {
   resolveLimitFor,
   verifyTurnstile,
 } from '../../../_lib/rate-limit';
+import { recordResolveFailure } from '../../../_lib/failures';
 import {
+  classifyThreadsUrl,
   extractPostId,
   isCanonicalThreadsUrl,
   isShareThreadsUrl,
-  isValidThreadsUrl,
   normalizeThreadsUrl,
   resolveShareRedirect,
 } from '../../../_lib/url';
@@ -54,7 +55,8 @@ async function canonicalizeInputUrl(rawUrl: string): Promise<
   | { ok: true; postUrl: string; postId: string; viaShare: boolean }
   | { ok: false; message: string; code: string; status: number }
 > {
-  if (!isValidThreadsUrl(rawUrl)) {
+  const kind = classifyThreadsUrl(rawUrl);
+  if (kind !== 'post' && kind !== 'share') {
     return {
       ok: false,
       status: 400,
@@ -95,11 +97,23 @@ async function canonicalizeInputUrl(rawUrl: string): Promise<
   return { ok: true, postUrl, postId, viaShare };
 }
 
+function keepFailure(
+  context: { env: Env; waitUntil?: (promise: Promise<unknown>) => void },
+  input: { url: string; code: string; postId?: string; viaShare?: boolean }
+) {
+  const task = recordResolveFailure(context.env, input);
+  try {
+    if (context.waitUntil) context.waitUntil(task);
+  } catch (e) {
+    console.error('resolve failure wait', e instanceof Error ? e.message : e);
+  }
+}
+
 async function resolvePost(postUrl: string, postId: string) {
   let embedUrl = buildEmbedUrlFromPostUrl(postUrl);
   let oembedUsed = false;
   let oembedPrivate = false;
-  let oembedInvalid = false;
+  let oembedNotFound = false;
 
   try {
     const oembed = await fetchOEmbedServer(postUrl);
@@ -113,8 +127,8 @@ async function resolvePost(postUrl: string, postId: string) {
     if (/not authorized to see|private/i.test(msg) && !/does not exist|not found/i.test(msg)) {
       oembedPrivate = true;
     }
-    if (/could not be embedded|does not exist|not found/i.test(msg)) {
-      oembedInvalid = true;
+    if (/does not exist|not found/i.test(msg)) {
+      oembedNotFound = true;
     }
     console.log('oembed skip', postId, msg);
   }
@@ -127,7 +141,7 @@ async function resolvePost(postUrl: string, postId: string) {
   }
 
   const parsed = await resolveMediaFromPages(postUrl, embedUrl, postId);
-  return { parsed, oembedUsed, oembedPrivate, oembedInvalid };
+  return { parsed, oembedUsed, oembedPrivate, oembedNotFound };
 }
 
 export const onRequestOptions: PagesFunction<Env> = async ({ request }) => {
@@ -194,30 +208,36 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   const canon = await canonicalizeInputUrl(rawUrl);
   if (!canon.ok) {
     console.log('resolve canonicalize_fail', JSON.stringify({ code: canon.code, rawUrl }));
+    if (canon.code === 'share_unresolved') {
+      keepFailure(context, { url: normalizeThreadsUrl(rawUrl), code: canon.code, viaShare: true });
+    }
     return errorResponse(canon.message, canon.status, request, canon.code);
   }
 
   const { postUrl, postId, viaShare } = canon;
 
   try {
-    const { parsed, oembedUsed, oembedPrivate, oembedInvalid } = await resolvePost(postUrl, postId);
+    const { parsed, oembedUsed, oembedPrivate, oembedNotFound } = await resolvePost(postUrl, postId);
 
     if (parsed.rawVariantCount === 0) {
       const code = oembedPrivate
         ? 'private'
         : oembedUsed
           ? 'no_media'
-          : oembedInvalid
+          : oembedNotFound
             ? 'deleted'
-            : 'deleted';
+            : 'resolve_failed';
       const msg =
         code === 'private'
           ? 'The thread you entered is private.'
           : code === 'no_media'
             ? 'No video or image found in this post.'
-            : 'The thread is invalid, deleted, or private.';
-      console.log('resolve empty', JSON.stringify({ postId, code, oembedUsed, viaShare }));
-      return errorResponse(msg, 404, request, code);
+            : code === 'deleted'
+              ? 'The thread is invalid, deleted, or private.'
+              : 'Could not read media from this post.';
+      console.log('resolve empty', JSON.stringify({ postId, code, oembedUsed, oembedNotFound, viaShare }));
+      keepFailure(context, { url: postUrl, code, postId, viaShare });
+      return errorResponse(msg, code === 'resolve_failed' ? 500 : 404, request, code);
     }
 
     const cdnUrls = collectAllCdnUrls(parsed.media);
@@ -254,15 +274,14 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     const status = (e as Error & { status?: number }).status || 500;
     const explicitCode = (e as Error & { code?: string }).code;
     const mapped = mapOembedError(raw);
-    console.log(
-      'resolve fail',
-      JSON.stringify({ postId, code: explicitCode || mapped.code, msg: raw, viaShare })
-    );
+    const code = explicitCode || mapped.code;
+    console.log('resolve fail', JSON.stringify({ postId, code, msg: raw, viaShare }));
+    keepFailure(context, { url: postUrl, code, postId, viaShare });
     return errorResponse(
       explicitCode === 'private' ? raw : mapped.message,
       status >= 400 && status < 600 ? status : 500,
       request,
-      explicitCode || mapped.code
+      code
     );
   }
 };

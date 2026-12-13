@@ -122,13 +122,17 @@
         <div class="bar"><i id="progressBar"></i></div>
       </div>
       <div class="skeleton" id="skeleton" aria-hidden="true"></div>
-      <p class="err" id="error" role="alert"></p>
+      <div class="miss" id="miss" role="alert" hidden>
+        <p class="miss-title" id="missTitle"></p>
+        <p class="miss-body" id="missBody"></p>
+        <div class="miss-actions" id="missActions"></div>
+      </div>
       <div id="results"></div>
       <p class="note">Public posts only. Media stays on Meta CDN; we do not store your downloads.</p>
     </section>
 
     <article class="prose seo-blocks" aria-label="About downloadthreads">
-      <h2>Quick answer</h2>
+      <h2 id="how">Quick answer</h2>
       <p>To download a Threads video or photo, open the public post, tap Share → Copy link, paste it into <strong>downloadthreads</strong> at <a href="https://downloadthreads.com">https://downloadthreads.com</a>, complete the captcha if shown, then choose a quality and save. Public posts only; no Threads account needed.</p>
 
       <h2>What you get</h2>

@@ -1,28 +1,54 @@
 /** Canonical public Threads permalink shapes we accept after normalization. */
-export const THREADS_URL_RE =
-  /^https?:\/\/(www\.)?threads\.(com|net)\/(?:(?:@[\w.]+\/post|t)\/[\w-]+|share\/[\w/-]+)\/?/i;
+const HOST = '(?:www\\.)?threads\\.(?:com|net)';
 
-const POST_OR_T_RE =
-  /^https?:\/\/(www\.)?threads\.(com|net)\/(?:@[\w.]+\/post|t)\/[\w-]+\/?/i;
+export const THREADS_URL_RE = new RegExp(
+  `^https?:\\/\\/${HOST}\\/(?:(?:@[\\w.]+\\/post|t)\\/[\\w-]+|share\\/[\\w/-]+)\\/?$`,
+  'i'
+);
 
-const SHARE_RE =
-  /^https?:\/\/(www\.)?threads\.(com|net)\/share\/[\w/-]+\/?/i;
+const POST_OR_T_RE = new RegExp(
+  `^https?:\\/\\/${HOST}\\/(?:@[\\w.]+\\/post|t)\\/[\\w-]+\\/?$`,
+  'i'
+);
+
+const SHARE_RE = new RegExp(`^https?:\\/\\/${HOST}\\/share\\/[\\w/-]+\\/?$`, 'i');
+
+const THREADS_HOST_RE = new RegExp(`^https?:\\/\\/${HOST}(?:[/?#]|$)`, 'i');
+
+export type ThreadsLinkKind = 'empty' | 'not_threads' | 'profile' | 'post' | 'share';
+
+/** Add https when someone pastes threads.com/... without a scheme. */
+export function withThreadsScheme(raw: string): string {
+  const trimmed = raw.trim();
+  if (!trimmed) return '';
+  if (/^[a-z][a-z0-9+.-]*:/i.test(trimmed)) return trimmed;
+  return `https://${trimmed.replace(/^\/\//, '')}`;
+}
 
 export function stripTracking(url: string): string {
+  const prepared = withThreadsScheme(url);
   try {
-    const u = new URL(url.trim());
+    const u = new URL(prepared);
     u.hash = '';
-    // Keep path only; drop tracking query params.
     return `${u.origin}${u.pathname}`;
   } catch {
-    return url.trim().split('?')[0].split('#')[0];
+    return prepared.split('?')[0].split('#')[0];
   }
 }
 
 export function normalizeThreadsUrl(url: string): string {
   let u = stripTracking(url).replace(/threads\.net/gi, 'threads.com');
-  if (!u.endsWith('/')) u += '/';
+  if (u && !u.endsWith('/')) u += '/';
   return u;
+}
+
+export function classifyThreadsUrl(raw: string): ThreadsLinkKind {
+  if (!raw.trim()) return 'empty';
+  const cleaned = stripTracking(raw);
+  if (POST_OR_T_RE.test(cleaned)) return 'post';
+  if (SHARE_RE.test(cleaned)) return 'share';
+  if (THREADS_HOST_RE.test(cleaned)) return 'profile';
+  return 'not_threads';
 }
 
 export function isShareThreadsUrl(url: string): boolean {
@@ -34,12 +60,12 @@ export function isCanonicalThreadsUrl(url: string): boolean {
 }
 
 export function isValidThreadsUrl(url: string): boolean {
-  const cleaned = stripTracking(url);
-  return POST_OR_T_RE.test(cleaned) || SHARE_RE.test(cleaned);
+  const kind = classifyThreadsUrl(url);
+  return kind === 'post' || kind === 'share';
 }
 
 export function extractPostId(postUrl: string): string {
-  const m = postUrl.match(/\/(?:post|t)\/([^/?#]+)/i);
+  const m = postUrl.match(/\/(?:post|t)\/([^/?#]+)\/?$/i);
   return m ? m[1] : '';
 }
 
@@ -64,7 +90,6 @@ export async function resolveShareRedirect(shareUrl: string): Promise<string | n
     if (isCanonicalThreadsUrl(finalUrl) && extractPostId(finalUrl)) {
       return finalUrl;
     }
-    // Some responses stay on /share/ but embed a canonical permalink in HTML.
     const html = await res.text();
     const permalink =
       html.match(/https?:\/\/(?:www\.)?threads\.(?:com|net)\/(?:@[\w.]+\/post|t)\/[\w-]+/i)?.[0] ||

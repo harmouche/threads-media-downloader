@@ -5,11 +5,11 @@ pages_build_output_dir = "."
 # Note: root 404.html disables Pages SPA fallback to index.html for unknown paths
 # (see Cloudflare “Serving Pages” docs). Do not add Workers-only [assets] here.
 
-# Recommended for stronger IP rate limits (Cache API fallback works without it).
-# npx wrangler kv namespace create APP_KV
-# [[kv_namespaces]]
-# binding = "APP_KV"
-# id = "<your-kv-namespace-id>"
+# Resolve-miss log (fail: keys, 30 day TTL) and optional IP rate-limit counters.
+# Namespace title APP_KV. Created 2026-12-13.
+[[kv_namespaces]]
+binding = "APP_KV"
+id = "8a0169468c0e466caa0e39d09cb29fa9"
 
 [vars]
 # Public Turnstile site key (safe to expose in repo / frontend).
