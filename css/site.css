@@ -546,6 +546,9 @@ img { max-width: 100%; display: block; }
 
 .modal-box p { margin: 0; }
 
+#dlSave { margin-top: 0.9rem; }
+#dlSave[hidden] { display: none; }
+
 @keyframes shimmer {
   to { background-position: -200% 100%; }
 }

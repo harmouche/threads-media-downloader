@@ -284,14 +284,30 @@ function renderResults(data) {
   root.style.display = root.children.length ? 'block' : 'none';
 }
 
+let pendingSave = null;
+
+function closeDownloadModal() {
+  const modal = $('dlModal');
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
+  $('dlSave').hidden = true;
+  $('dlSave').disabled = false;
+  pendingSave = null;
+  busy = false;
+}
+
 async function startDownload(variant) {
   if (!session?.proxy_auth || busy) return;
   busy = true;
+  pendingSave = null;
   trackEvent('download_click', {
     method: 'proxy',
     content_type: variant.content_type || 'unknown',
   });
   const modal = $('dlModal');
+  const saveBtn = $('dlSave');
+  saveBtn.hidden = true;
+  saveBtn.disabled = false;
   modal.classList.add('open');
   modal.setAttribute('aria-hidden', 'false');
   $('dlTitle').textContent = 'Downloading…';
@@ -306,19 +322,44 @@ async function startDownload(variant) {
         if (label) $('dlLabel').textContent = label;
       },
     });
-    if (blob.size > 5000) await saveBlob(blob, filename);
-    $('dlTitle').textContent = 'Done';
+    pendingSave = { blob, filename };
+    $('dlTitle').textContent = 'Ready to save';
+    $('dlBar').style.width = '100%';
+    $('dlLabel').textContent = 'Save this file to your device.';
+    saveBtn.hidden = false;
   } catch (e) {
+    pendingSave = null;
     $('dlTitle').textContent = 'Download failed';
     $('dlLabel').textContent = e.message || 'Try Open raw link';
-  } finally {
-    setTimeout(() => {
-      modal.classList.remove('open');
-      modal.setAttribute('aria-hidden', 'true');
-      busy = false;
-    }, 800);
+    setTimeout(closeDownloadModal, 1600);
   }
 }
+
+$('dlSave').addEventListener('click', async () => {
+  if (!pendingSave) return;
+  const saveBtn = $('dlSave');
+  saveBtn.disabled = true;
+  try {
+    await saveBlob(pendingSave.blob, pendingSave.filename);
+    $('dlTitle').textContent = 'Saved';
+    $('dlLabel').textContent = 'The file is on your device.';
+    saveBtn.hidden = true;
+    pendingSave = null;
+    setTimeout(closeDownloadModal, 700);
+  } catch (e) {
+    if (e && e.name === 'AbortError') {
+      saveBtn.disabled = false;
+      return;
+    }
+    $('dlTitle').textContent = 'Could not save';
+    $('dlLabel').textContent = e.message || 'Try again.';
+    saveBtn.disabled = false;
+  }
+});
+
+$('dlModal').addEventListener('click', (e) => {
+  if (e.target === $('dlModal') && pendingSave) closeDownloadModal();
+});
 
 function rememberResolve(url, data) {
   const exp = Number(data?.proxy_auth?.exp) || 0;
