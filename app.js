@@ -1,12 +1,17 @@
 import {
   classifyThreadsUrl,
   downloadVariant,
+  normalizeThreadsUrl,
   resolvePostViaApi,
   saveBlob,
 } from './lib/threads-downloader.esm.js';
 import { initAnalytics, trackEvent } from './js/analytics.js';
 
 const $ = (id) => document.getElementById(id);
+
+const RESOLVE_CACHE_MAX = 5;
+const RESOLVE_CACHE_MARGIN_SEC = 60;
+const resolveCache = new Map();
 
 let session = null;
 let busy = false;
@@ -315,6 +320,47 @@ async function startDownload(variant) {
   }
 }
 
+function rememberResolve(url, data) {
+  const exp = Number(data?.proxy_auth?.exp) || 0;
+  if (!exp) return;
+  const key = normalizeThreadsUrl(url);
+  if (resolveCache.has(key)) resolveCache.delete(key);
+  resolveCache.set(key, data);
+  while (resolveCache.size > RESOLVE_CACHE_MAX) {
+    const oldest = resolveCache.keys().next().value;
+    resolveCache.delete(oldest);
+  }
+}
+
+function cachedResolve(url) {
+  const key = normalizeThreadsUrl(url);
+  const data = resolveCache.get(key);
+  if (!data) return null;
+  const exp = Number(data.proxy_auth?.exp) || 0;
+  const now = Math.floor(Date.now() / 1000);
+  if (exp - now <= RESOLVE_CACHE_MARGIN_SEC) {
+    resolveCache.delete(key);
+    console.log('resolve cache expired', key);
+    return null;
+  }
+  resolveCache.delete(key);
+  resolveCache.set(key, data);
+  return data;
+}
+
+function showCached(data) {
+  session = data;
+  showError('');
+  $('postUrl').classList.remove('invalid');
+  renderResults(data);
+  console.log('resolve cache hit', data.meta?.post_url || '');
+  trackEvent('resolve_success', {
+    video_count: data.media.videos.length,
+    image_count: data.media.images.length,
+    cached: 1,
+  });
+}
+
 async function loadMedia() {
   if (busy) return;
   const url = $('postUrl').value.trim();
@@ -324,6 +370,11 @@ async function loadMedia() {
     showMiss(reason);
     $('postUrl').classList.toggle('invalid', kind !== 'empty');
     trackEvent('resolve_error', { reason: kind === 'empty' ? 'empty_url' : kind });
+    return;
+  }
+  const cached = cachedResolve(url);
+  if (cached) {
+    showCached(cached);
     return;
   }
   if (siteKey && !captchaToken) {
@@ -350,6 +401,7 @@ async function loadMedia() {
       showMiss('no_media');
       trackEvent('resolve_error', { reason: 'no_media' });
     } else {
+      rememberResolve(url, data);
       trackEvent('resolve_success', {
         video_count: videoCount,
         image_count: imageCount,
